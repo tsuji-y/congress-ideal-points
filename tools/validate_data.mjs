@@ -31,8 +31,8 @@ export function validate(dir) {
   for (const g of meta.groups || []) bi(g.label, 'group ' + g.id);
   const ids = new Set();
   const allCols = [];
-  // Voteview's own scores (DW-NOMINATE `nom`, Nokken-Poole `np`) are not distributed on this site (decision D10)
-  for (const m of meta.measures || []) if (m.id === 'nom' || m.id === 'np') err(`measure ${m.id}: Voteview scores must not be distributed (D10)`);
+  // Voteview's own scores (DW-NOMINATE `nom`, Nokken-Poole `np`) are not distributed on this site
+  for (const m of meta.measures || []) if (m.id === 'nom' || m.id === 'np') err(`measure ${m.id}: Voteview scores must not be distributed`);
   for (const m of meta.measures || []) {
     if (ids.has(m.id)) err('duplicate measure id ' + m.id);
     ids.add(m.id);
@@ -63,7 +63,7 @@ export function validate(dir) {
     const idx = Object.fromEntries(head.map((h, i) => [h, i]));
     const first = ['congress', 'icpsr', 'party_code', 'state', 'district'];
     first.forEach((c, i) => { if (head[i] !== c) err(`scores_${ch}.csv: column ${i} should be ${c}`); });
-    for (const h of head) if (/^(nom|np)_/.test(h)) err(`scores_${ch}.csv: column ${h} is a Voteview score (nom_*, np_*) and must not be distributed (D10)`);
+    for (const h of head) if (/^(nom|np)_/.test(h)) err(`scores_${ch}.csv: column ${h} is a Voteview score (nom_*, np_*) and must not be distributed`);
     for (const c of allCols) if (!(c in idx)) err(`scores_${ch}.csv: missing column ${c}`);
     for (const h of head.slice(5)) if (!cover.has(h)) err(`scores_${ch}.csv: column ${h} is not in meta.measures`);
     stats.rows[ch] = rows.length - 1;

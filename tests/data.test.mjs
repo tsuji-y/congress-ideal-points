@@ -8,6 +8,7 @@ import { partyPoints, gapPoints, memberPoints } from '../docs/assets/timeseries.
 import { correlations } from '../docs/assets/compare.js';
 import { memberCSV } from '../docs/assets/member.js';
 import { noteLines } from '../docs/assets/ui.js';
+import { t } from '../docs/assets/i18n.js';
 import { parseCSV } from '../docs/assets/util.js';
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'data'); // fixtures only; never depends on docs/data
@@ -81,6 +82,13 @@ test('noteLines: between_party note depends on kind', () => {
   assert.ok(noteLines(pct, 'ja').some((l) => l.includes('0〜100 の割合で、位置ではない')));
   assert.ok(noteLines(pct, 'en').some((l) => l.includes('a percentage from 0 to 100, not a position')));
   assert.ok(noteLines({ time_comparable: 'none', between_party: true, kind: 'position', status: 'final' }, 'en').length === 1);
+  // where the gap between the parties is meaningless, the sentence on its unit is left out
+  for (const lang of ['ja', 'en']) {
+    const within = noteLines(pos, lang);
+    assert.equal(within[0], t('note.tc.none_within', lang));
+    assert.ok(!within.includes(t('note.tc.none', lang)));
+    assert.equal(noteLines({ ...pos, between_party: true }, lang)[0], t('note.tc.none', lang));
+  }
 });
 
 test('percent measure stays within 0-100', () => {

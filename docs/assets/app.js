@@ -10,6 +10,8 @@ import { renderMember } from './member.js';
 import { renderAbout } from './about.js';
 import { L } from './data.js';
 
+const REPO_URL = 'https://github.com/tsuji-y/congress-ideal-points';
+
 const RENDERERS = { ts: renderTimeseries, dist: renderDistribution, cmp: renderCompare, mem: renderMember, about: renderAbout };
 const $ = (id) => document.getElementById(id);
 const navLang = navigator.language || navigator.languages?.[0] || 'en';
@@ -29,6 +31,11 @@ async function main() {
   }
   state = applyHash(defaultState(data.meta, navLang), location.hash, data.meta, navLang);
   $('lang-btn').addEventListener('click', () => set({ lang: state.lang === 'ja' ? 'en' : 'ja' }));
+  // the skip link must not touch the URL hash (the hash holds the app state)
+  document.querySelector('a.skip')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const v = $('view'); v.scrollIntoView(); v.focus({ preventScroll: true });
+  });
   syncHash();
   window.addEventListener('hashchange', () => { state = applyHash(state, location.hash, data.meta, navLang); syncHash(); render(); });
   let timer = null;
@@ -63,6 +70,8 @@ function chrome() {
   const lang = state.lang;
   document.documentElement.lang = lang;
   document.title = t('site.title', lang);
+  const skip = document.querySelector('a.skip');
+  if (skip) skip.textContent = t('skip', lang);
   $('site-title').textContent = t('site.title', lang);
   $('site-sub').textContent = t('site.sub', lang);
   const lb = $('lang-btn');
@@ -82,6 +91,12 @@ function chrome() {
   foot.appendChild(h('p', { class: 'foot-h' }, t('footer.sources', lang)));
   foot.appendChild(h('ul', null, data.meta.sources.map((s) => h('li', null,
     s.url ? h('a', { href: s.url, rel: 'noopener' }, L(s.label, lang)) : L(s.label, lang), s.retrieved ? ` (${t('footer.retrieved', lang)} ${s.retrieved})` : null))));
+  foot.appendChild(h('p', { class: 'foot-h' }, t('footer.license', lang)));
+  foot.appendChild(h('ul', null,
+    h('li', null, t('footer.lic.data', lang), h('a', { href: 'https://creativecommons.org/licenses/by/4.0/', rel: 'noopener' }, 'CC BY 4.0'), t('footer.lic.ids', lang),
+      ' ', h('a', { href: REPO_URL + '/blob/main/DATA_LICENSE.md', rel: 'noopener' }, t('footer.lic.details', lang))),
+    h('li', null, t('footer.lic.code', lang), h('a', { href: REPO_URL + '/blob/main/LICENSE', rel: 'noopener' }, 'MIT')),
+    h('li', null, h('a', { href: REPO_URL, rel: 'noopener' }, t('footer.repo', lang)))));
 }
 
 function render() {

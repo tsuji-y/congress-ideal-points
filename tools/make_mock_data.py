@@ -3,7 +3,7 @@
 
 Real values: icpsr, name, party, state, district, read from Voteview HSall_members.csv (Congress >= 46,
 House/Senate rows). The Voteview scores themselves (DW-NOMINATE, Nokken-Poole) are NEVER written to the
-output (decision D10): the script reads nominate_dim1/2 only to make plausible fake values.
+output: the script reads nominate_dim1/2 only to make plausible fake values.
 
 Everything else is SYNTHETIC (see the FAKE MEASURE RECIPES below). The output is only for
 developing the front end; meta.json says "mock": true and every measure and series has status "mock".

@@ -165,7 +165,9 @@ export function memberChips({ data, lang, ids, onRemove }) {
 /* ---------- "how to read" notes, driven only by the measure's attributes ---------- */
 export function noteLines(m, lang) {
   const out = [];
-  out.push(t('note.tc.' + m.time_comparable, lang));
+  // where the gap between the parties is meaningless, leave out the sentence on its unit
+  if (m.time_comparable === 'none' && m.between_party === false) out.push(t('note.tc.none_within', lang));
+  else out.push(t('note.tc.' + m.time_comparable, lang));
   if (m.between_party === false) out.push(t(m.kind === 'percent' ? 'note.bp_false_pct' : 'note.bp_false', lang));
   if (m.status === 'provisional') out.push(t('note.provisional', lang));
   if (m.status === 'mock') out.push(t('note.mock', lang));

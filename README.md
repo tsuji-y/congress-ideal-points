@@ -7,6 +7,8 @@
 米国連邦議会の議員（第 46〜119 議会、上下院）の位置を、推定の仮定を変えたいくつかの尺度で並べて比べるためのウェブサイトです。
 画面は日本語と英語を切り替えられます。
 
+サイト: https://tsuji-y.github.io/congress-ideal-points/
+
 ### できること
 
 - **時系列**: 議会ごとの党の平均・中央値や党の差を、尺度を重ねて比べる
@@ -41,6 +43,26 @@
 - ProPublica の法案の一括データ（第 101〜117 議会）: 提案者と共同提案者、同じ形の関連法案、提出時の題名
 - [@unitedstates/congress-legislators](https://unitedstates.github.io/congress-legislators/): 議員の番号の対応表
 
+### ライセンス
+
+- コード（`docs/index.html`、`docs/assets/`、`tools/`、`tests/` の試験のスクリプト）: MIT ライセンス（[LICENSE](LICENSE)）
+- 推定値と説明の文章（`docs/data/` のファイル。`tests/fixtures/data/` の作り物の値も同じ扱い）: CC BY 4.0（[DATA_LICENSE.md](DATA_LICENSE.md)）。
+  議員の名前・ICPSR 番号などの識別の項目は Voteview に由来し、このライセンスの対象外です。
+
+### 引用
+
+値を使うときは、このサイトと、もとの記録の出所である Voteview を引用してください。
+
+> tsuji-y. 2026. Comparing Legislators' Positions: Ideal Point Estimates for the U.S. Congress. https://tsuji-y.github.io/congress-ideal-points/ (accessed [日付]).
+>
+> Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2026. Voteview: Congressional Roll-Call Votes Database. https://voteview.com/
+
+同一法案でつないだ推定の方法は、次の論文によります。
+
+> Asmussen, Nicole, and Jinhee Jo. 2016. "Anchors Away: A New Approach for Estimating Ideal Points Comparable across Time and Chambers." Political Analysis 24 (2): 172–188. https://doi.org/10.1093/pan/mpw003
+
+値は版によって変わることがあります。使うときは、参照した日付と、`docs/data/meta.json` の `generated_at`（生成日時）を控えてください。
+
 ### 手元で見る
 
 ```
@@ -55,6 +77,8 @@ python3 -m http.server --directory docs 8765
 
 A website for comparing the positions of members of the U.S. Congress (Congresses 46–119, House and Senate) across several
 measures that make different estimation assumptions. The interface switches between Japanese and English.
+
+Site: https://tsuji-y.github.io/congress-ideal-points/
 
 ### What you can do
 
@@ -90,6 +114,27 @@ measures that make different estimation assumptions. The interface switches betw
 - [Voteview](https://voteview.com/data): roll-call votes, member list, presidential positions
 - ProPublica bulk bill data (Congresses 101–117): sponsors and cosponsors, related bills marked as identical, titles as introduced
 - [@unitedstates/congress-legislators](https://unitedstates.github.io/congress-legislators/): member identifier crosswalk
+
+### License
+
+- Code (`docs/index.html`, `docs/assets/`, `tools/`, and the test scripts under `tests/`): MIT License ([LICENSE](LICENSE))
+- Estimates and the text describing them (the files under `docs/data/`; the synthetic values in `tests/fixtures/data/` are
+  treated the same way): CC BY 4.0 ([DATA_LICENSE.md](DATA_LICENSE.md)). Identifying fields such as member names and ICPSR
+  numbers come from Voteview and are not covered by this license.
+
+### How to cite
+
+When you use the values, please cite this site and Voteview, the source of the underlying records.
+
+> tsuji-y. 2026. Comparing Legislators' Positions: Ideal Point Estimates for the U.S. Congress. https://tsuji-y.github.io/congress-ideal-points/ (accessed [date]).
+>
+> Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2026. Voteview: Congressional Roll-Call Votes Database. https://voteview.com/
+
+The method of the estimate bridged on identical bills is that of:
+
+> Asmussen, Nicole, and Jinhee Jo. 2016. "Anchors Away: A New Approach for Estimating Ideal Points Comparable across Time and Chambers." Political Analysis 24 (2): 172–188. https://doi.org/10.1093/pan/mpw003
+
+Values may change between versions; note the date you accessed them and the `generated_at` time in `docs/data/meta.json`.
 
 ### View locally
 
