@@ -1,0 +1,313 @@
+{
+ "sections": [
+  {
+   "id": "overview",
+   "title": {
+    "ja": "このサイトについて",
+    "en": "About this site"
+   },
+   "body": {
+    "ja": [
+     "議員の「位置」（理想点）は、直接には観察できない。記録に残った投票から、モデルを通して推定するものである。モデルに置く仮定を替えれば、推定値も、そこから言えることも変わる。",
+     "このサイトは、米国連邦議会の第 46〜119 議会（1879 年〜）の上下両院について、同じ投票の記録から仮定の違う推定値をいくつか作り、並べて見られるようにしたものである。Voteview が公開している DW-NOMINATE などのスコアは、このサイトでは配っていない。比べたいときは、Voteview から入手してほしい。",
+     "見比べられる点は 4 つある。党派的な投票の単純な指標（党の結束スコア）と、位置の推定値との違い。党の影響を統制しようとする 3 通りの推定。議会と院をまたいで比べるための「つなぎ目」を置くか（同じ形で出された法案でつなぐ、Asmussen and Jo 2016 の方式）、置かずに議会・院ごとに推定するか。そして、次元を 1 つにするか 2 つにするか。",
+     "値はどれも点推定で、推定の不確かさは表示していない。「暫定」と表示している尺度は、定義や値を今後変えることがある。"
+    ],
+    "en": [
+     "A legislator's \"position\" (ideal point) cannot be observed directly. It is estimated from recorded votes through a model, and when the assumptions of the model change, so do the estimates and what can be said from them.",
+     "This site covers both chambers of the U.S. Congress from the 46th to the 119th Congress (1879 onward). From the same record of votes it builds several estimates under different assumptions and lets you look at them side by side. The DW-NOMINATE and other scores published by Voteview are not redistributed here; to compare with them, obtain them from Voteview.",
+     "Four contrasts can be examined: a simple index of partisan voting (the party unity score) against estimated positions; three ways of trying to control for party influence; whether a \"bridge\" makes Congresses and chambers comparable (bills introduced in identical form, the method of Asmussen and Jo 2016) or each chamber and Congress is estimated on its own; and one dimension against two.",
+     "All values are point estimates; uncertainty is not shown. Measures marked \"provisional\" may change in definition or value."
+    ]
+   }
+  },
+  {
+   "id": "data",
+   "title": {
+    "ja": "データ",
+    "en": "Data"
+   },
+   "body": {
+    "ja": [
+     "投票と議員の記録は Voteview（Lewis et al. 2026）による。使ったのは 2026 年 12 月 5 日に取得した版で、第 119 議会は会期の途中（2026 年 12 月 3 日の採決まで）である。",
+     "対象は、上下両院の投票権を持つ議員である。州を代表しない代表（ワシントン D.C.、プエルトリコ、準州）は除いた。ただし、党の結束スコアで各党の多数派の側を決めるときだけは、Voteview の手順に合わせて、代表の賛否も数えている。党を移った議員は、Voteview が別の番号を振っているときは別の議員として現れる。Voteview が記録している大統領の賛否の表明は、同一法案でつないだ推定でだけ使っている（議会ごとに 1 行）。",
+     "賛成には、Yea のほか、ペアでの賛成と賛成の表明を含め、反対も同じように数えた。出席のみ（Present）と不投票は欠測として扱う。",
+     "位置の推定に使うのは、少数の側が賛否の 2.5% 以上を占めた採決と、そうした採決で 20 票以上を投じた議員である。党の結束スコアには、この絞り込みをかけていない。",
+     "同一法案でつないだ推定には、このほかに、第 101〜117 議会の法案（H.R. と S.）の記録を使っている。提案者と共同提案者、同じ形の関連法案（identical bill）、提出時の正式の題名で、ProPublica の法案の一括データによる（第 112 議会までは議会図書館の THOMAS の時代の記録、第 113 議会からは govinfo の BILLSTATUS）。議員の番号の対応には、@unitedstates の congress-legislators を使った。"
+    ],
+    "en": [
+     "Votes and member records come from Voteview (Lewis et al. 2026). We use the release retrieved on December 5, 2026; the 119th Congress is still in session and is covered through the roll calls of December 3, 2026.",
+     "The site covers voting members of the House and Senate. The delegates who do not represent a state (Washington, D.C., Puerto Rico and the territories) are excluded. The one exception is that, in determining each party's majority side for the party unity score, the delegates' votes are counted, as in Voteview's procedure. A member who changed party appears as a separate member where Voteview assigns a new identifier. Voteview's records of presidential positions are used only in the estimate bridged on identical bills (one row per Congress).",
+     "Yeas include paired and announced yeas as well as recorded yeas, and nays are counted in the same way. \"Present\" and not voting are treated as missing.",
+     "Positions are estimated from roll calls on which the losing side had at least 2.5% of the yeas and nays, and from members who cast at least 20 votes on those roll calls. The party unity score is not restricted in this way.",
+     "The estimate bridged on identical bills also uses the records of the bills (H.R. and S.) of the 101st–117th Congresses: sponsors and cosponsors, related bills marked as identical, and the official title as introduced, from ProPublica's bulk bill data (records from the THOMAS era of the Library of Congress through the 112th Congress, and govinfo BILLSTATUS records from the 113th). Member identifiers were matched with the @unitedstates congress-legislators files."
+    ]
+   }
+  },
+  {
+   "id": "model",
+   "title": {
+    "ja": "推定のモデルと計算",
+    "en": "Model and computation"
+   },
+   "body": {
+    "ja": [
+     "位置の推定は、どれも同じ形のモデルを土台にしている。議員 i が採決 j で賛成する確率を Φ(a_j + b_j·x_i) と置く。x_i が議員の位置、a_j と b_j は採決ごとの母数、Φ は標準正規分布の分布関数である。これは Clinton, Jackman, and Rivers (2004) のモデルで、二次の効用関数と正規分布の誤差を置いた空間モデルに当たる。",
+     "値は、事後分布を最大にする点（事後モード）である。基本の推定、2 次元の推定、大差の採決だけの推定、党の項を入れた推定、同一法案でつないだ推定では、まず EM アルゴリズム（Imai, Lo, and Olmsted 2016 が標準のモデルについて示したもの）で出発点を作り、そこから対数事後確率を直接に最大化した。EM を途中で止めた点は、最大の点に届いていないことがあるためである。収束は、勾配の最大絶対値が 10⁻⁷ を下回ることで判定した。階層 IRT だけは、同じ論文にならって、変分法による EM で解いた。出発点は基本の 1 次元 IRT で、1 回の反復の前後で、位置と採決の母数のそれぞれの相関が 1 − 10⁻¹² を超えるまで反復した。計算はこのサイトのために実装した。",
+     "事後分布の山は 1 つとは限らない。そこで、EM の解と、乱数で作った 3 つの出発点から最大化した（党の項を入れた推定と 2 次元の基本の推定では、次の 2 つの段落で述べる出発点も加える）。これらが同じ点に着かなかったときは、乱数の出発点をさらに 12 個足して、収束した中で対数事後確率が最大の点を採った。出発点を足したのは、1 次元のモデルでは、基本の推定で 148 の議会・議院のうち 1、大差の採決だけの推定で 134 のうち 5、党の項を入れた推定で 148 のうち 24、それと比べるための、同じ議員と採決で解く党の項を入れない推定で 148 のうち 1。2 次元のモデルでは、基本の推定で 148 のうち 20、大差の採決だけの推定（接戦の採決で党の係数を調べるときに使う 2 次元の位置）で 134 のうち 36 だった。ここまでの推定で採った点が局所最大であること（対数事後確率の 2 階微分の行列で調べた）は、値を出したすべての議会・議院で確かめてある。同一法案でつないだ推定は、全議会・両院を 1 つのモデルで解く。出発点は、EM の解と乱数の 3 つに、基本の 1 次元 IRT の位置を並べた配置を加えた 5 つで、これらが同じ点にそろわなかったので、乱数の出発点を 12 個足した。採ったのは、対数事後確率がいちばん高かった、基本の 1 次元 IRT の配置からの出発点の解である。EM の解と乱数の出発点を合わせた 16 個は、どれもこの点に着かず、34 の議会・院のうち 1〜21 で、議員の並びの向きが採った解と逆になった点に着いた（全体の向きは、採った解と同じく、共和党の平均が民主党の平均より大きくなるようにそろえて比べた。対数事後確率は、いちばん高いものでも、採った点より 8,698 低い）。議会・院のあいだのつながりが弱いため、議会・院ごとに向きの反転した点がいくつもできるのだと考えられる。採った点が局所最大であることも確かめた。",
+     "党の項を入れた推定では、乱数の出発点だけでは足りなかった。このモデルでは、片方の党だけが割れた採決は、2 つの党の中の並びがどう対応するか（両党とも左から右の順か、片方が逆か）を決めない。決めるのは両党とも割れた採決だけで、近年の議会ではその数が少ない。そのため、対応の向きが違う 2 つの山ができることがあり、乱数の出発点は、高い方の山に着かないことがある。そこで、基本の 1 次元 IRT の位置から作った 2 つの配置（両党とも左右の順に並べたものと、民主党の中の順だけを逆にしたもの）も出発点に加えた。148 の議会・議院のうち 6 では、EM の解と最初の 3 つの乱数の出発点は、どれも採った点に着かなかった（下院の第 114・115・116・119 議会、上院の第 56・57 議会）。そこでは、乱数の出発点を 12 個足しても、採った点に着いた乱数の出発点は多くて 1 つで、第 115 議会の下院では 1 つも無かった。この 2 つの配置からの出発点が別々の点に着いたのは 15 で、その 2 点の対数事後確率の差は 6.5〜6,414 だった。",
+     "2 次元の基本の推定にも、同じ考えで出発点を 1 つ加えた。DW-NOMINATE の 2 つの次元の値を並べた配置である。出発点に使うだけで、推定するモデルは変わらない。第 48 議会の下院では、EM の解と最初の 3 つの乱数の出発点が、対数事後確率が 23 低い別の点にそろって着いた。採った点に着いたのは、この出発点と、足した 12 個の乱数の出発点のうちの 1 つである。9 の議会・議院では、逆に、この出発点が、採った点より低い点に着いた。そのうち 3（下院の第 110 議会、上院の第 58・110 議会）では、EM の解と最初の 3 つの乱数の出発点は同じ点にそろっていた。別の山があることのしるしなので、そこでも乱数の出発点を足したところ、第 58 議会の上院では対数事後確率が 3.8、第 110 議会の上院では 36 高い点が見つかり、それを採った（第 110 議会の下院では、採った点は変わらなかった）。大差の採決だけの 2 次元の位置でも同じ出発点を試したが、採った点より高い点は無かったので、そちらの手順には加えていない。",
+     "採った点は、試した出発点の中で最良の点であって、全体での最大であることを証明したものではない。見落としが無いかは、2 通りに調べた。第 1 に、乱数の出発点をさらに 4 つ足して解き直した。対象は、推定で出発点を足した議会・議院のすべてと、足さなかった議会・議院のうち、党の項を入れた推定と 2 次元の基本の推定ではすべて、ほかのモデルでは 5 つに 1 つで、モデルと議会・議院の組み合わせにして 445 である。採った点より高い点は 1 つも見つからなかった。第 2 に、DW-NOMINATE の値や、別のモデルで推定した位置から作った出発点を、階層 IRT を除く議会ごとの推定のすべてに当てた。党の項を入れた推定と 2 次元の基本の推定に出発点を加えたのは、こうした確認の中で、採っていた点より高い点が見つかったためである。加えた出発点が別の点に着いたときにも乱数の出発点を足すことにしたのも、同じ理由による（第 110 議会の上院の 2 次元の基本の推定で見つかった）。ほかのモデルでは、こうした出発点から高い点は見つからなかった。ただし、採った点より低い別の点に着いた議会・議院はある。そのうち、推定で出発点を足していなかった 8 つ（大差の採決だけの推定で 2、その 2 次元の位置で 6）には、乱数の出発点を 12 個足して確かめたが、採った点より高い点は無かった。階層 IRT は出発点が 1 つだけなので、別の山があるかどうかは調べていない。",
+     "計算は 2 通りに確かめた。第 1 に、対数事後確率とその 1 階・2 階の微分を、別に書いた式と数値微分で照合した。第 2 に、上院の 4 つの議会（第 72・80・100・115 議会）で、マルコフ連鎖モンテカルロ法による推定（R の pscl パッケージ。Jackman 2024）の事後平均と比べた。基本の 1 次元 IRT との相関は 0.992〜0.9999 だった。標準化した値の差は、第 72 議会でいちばん端にいる議員（推定に使った票は 44）を除けば、最大で 0.22 である。この議員の値は、事後モードが 2.9、事後平均が 4.0 で、大きく違う。投票からは位置が外側に向かって定まりにくい議員（票が少ない、ほとんどの採決で同じ側に投票する）では、事後分布が外側に裾を引くので、事後モードは事後平均より内側になる。",
+     "モデルの形と事前分布を共通にしたうえで、仮定だけを 1 つずつ替えている。使う採決を大差のものに絞る（大差の採決だけで推定した位置）。採決の式に党の項を足す（党の項を入れた IRT）。位置の事前分布の平均を共変量の関数にする（階層 IRT）。次元を 2 つにする（2 次元 IRT）。議会と院をまたいで、同じ形で出された法案への投票と共同提案を同じ項目に入れる（同一法案でつないだ IRT）。こうしておけば、尺度のあいだの違いを、計算の違いではなく、仮定の違いとして読める。",
+     "議会ごとに推定した 1 次元の尺度は、その議会・議院の中で平均 0・標準偏差 1 にそろえてある。例外は 2 つで、党の項を入れた IRT は、党ごとの平均を 0、党内の標準偏差を 1 にしてあり、階層 IRT の共変量からのずれは、階層 IRT と同じ単位のままにしてある（ずれそのものの標準偏差は 1 より小さい）。向きは、基本の 1 次元 IRT を DW-NOMINATE の第 1 次元と同じ（保守の側が正）にし、ほかの 1 次元の尺度は、同じ議会・議院の基本の 1 次元 IRT と同じ向きにそろえた（党の項を入れた IRT だけは、党ごとに求めた相関で向きを決めている。尺度の注記を参照）。2 次元 IRT の配置と向きは、DW-NOMINATE の 2 つの次元に合わせる回転で決めている（「次元の数」を参照）。同一法案でつないだ IRT は、全議会・両院の議員の行（議会ごとに別に数える）をまとめて平均 0・標準偏差 1 にし、共和党の平均が民主党の平均より大きくなる向きにしてある。"
+    ],
+    "en": [
+     "Every estimated position rests on the same model. The probability that member i votes yea on roll call j is Φ(a_j + b_j·x_i), where x_i is the member's position, a_j and b_j are parameters of the roll call, and Φ is the standard normal distribution function. This is the model of Clinton, Jackman, and Rivers (2004); it corresponds to a spatial model with quadratic utility and normal errors.",
+     "The values are posterior modes, the points that maximize the posterior distribution. For the baseline, two-dimensional, lopsided-vote, party-term and bridged estimates, an EM algorithm (the one Imai, Lo, and Olmsted 2016 propose for the standard model) supplies a starting point, and the log posterior is then maximized directly, because a point at which EM has been stopped may still be short of the maximum. Convergence is declared when the largest absolute gradient falls below 10⁻⁷. Only the hierarchical IRT is fitted with a variational EM algorithm, again following that article; it starts from the baseline 1-D IRT and iterates until, from one iteration to the next, the correlation of the positions and of each set of roll-call parameters exceeds 1 − 10⁻¹². The computation was implemented for this site.",
+     "The posterior need not have a single peak. Each model is therefore maximized from the EM solution and from three random starting points (the party-term and the two-dimensional baseline estimates also use the starting points described in the next two paragraphs). When these do not all arrive at the same point, twelve more random starting points are added, and the converged point with the highest log posterior is taken. Among the one-dimensional models, starting points were added in 1 of the 148 chamber-Congresses for the baseline estimate, 5 of 134 for the lopsided-vote estimate, 24 of 148 for the party-term estimate, and 1 of 148 for the estimate without the party terms that it is compared with (fitted to the same members and roll calls). Among the two-dimensional models they were added in 20 of 148 for the baseline estimate and 36 of 134 for the lopsided-vote estimate (the two-dimensional positions used when examining the party coefficient on close votes). For the estimates listed so far, that the point taken is a local maximum was checked in every chamber and Congress with a value, using the matrix of second derivatives of the log posterior. The estimate bridged on identical bills solves every Congress and both chambers in one model. Its starting points were the EM solution, three random ones and the configuration given by the positions of the baseline 1-D IRT; since these did not all arrive at the same point, twelve more random starting points were added. The point taken is the solution from the baseline 1-D IRT configuration, which had the highest log posterior. None of the 16 starting points made up of the EM solution and the random ones arrived there: each arrived at a point where, in 1 to 21 of the 34 chamber-Congresses, the members are ordered the other way round from the solution taken (each solution oriented, like the one taken, so that the Republican mean exceeds the Democratic mean; the highest of them has a log posterior 8,698 lower). Presumably because the chamber-Congresses are only weakly tied to one another, there are many such points, each with some chamber-Congresses reversed. That the point taken is a local maximum was checked as well.",
+     "For the party-term estimate, random starting points were not enough. In that model a roll call that splits only one party says nothing about how the orderings inside the two parties correspond (both running from left to right, or one of them reversed); only roll calls that split both parties do, and recent Congresses have few of them. The posterior can therefore have two peaks that differ in this correspondence, and random starting points may fail to reach the higher one. Two further starting points were therefore added, both built from the positions of the baseline 1-D IRT: one orders the members of both parties from left to right, the other reverses the order among Democrats. In 6 of the 148 chamber-Congresses neither the EM solution nor any of the three initial random starting points arrived at the point taken (the 114th, 115th, 116th and 119th Houses and the 56th and 57th Senates). There, even with the twelve further random starting points, at most one random starting point reached it, and in the 115th House none did. The two added starting points arrived at different points in 15 chamber-Congresses, where the log posteriors of the two points differ by 6.5 to 6,414.",
+     "For the two-dimensional baseline estimate one starting point was added in the same spirit: the configuration given by the two DW-NOMINATE dimensions. It serves only as a starting point; the model being estimated is unchanged. In the 48th House the EM solution and the three initial random starting points all arrived at another point, 23 lower in log posterior; the point taken was reached by this starting point and by one of the twelve further random starting points. In 9 chamber-Congresses, conversely, this starting point arrived at a point lower than the one taken. In 3 of them (the 110th House and the 58th and 110th Senates) the EM solution and the three initial random starting points had all agreed; since the disagreement shows that the posterior has another peak, random starting points were added there too, and they found a higher point in the 58th Senate (by 3.8 in log posterior) and in the 110th Senate (by 36), which was then taken (in the 110th House the point taken did not change). The same starting point was tried for the two-dimensional lopsided-vote positions and found no point higher than the one taken, so it was not added to that procedure.",
+     "The point taken is the best among the starting points tried, not a proven global maximum. Whether a higher point was missed was examined in two ways. First, four more random starting points were run for every chamber and Congress in which starting points had been added and, among those in which none had been added, for all of them in the party-term and two-dimensional baseline estimates and for every fifth one in the other models: 445 combinations of model and chamber-Congress in all. No point higher than the one taken was found. Second, starting points built from DW-NOMINATE scores, or from positions estimated with another model, were tried for every estimate made Congress by Congress except the hierarchical IRT. It was in the course of such checks that higher points turned up for the party-term and the two-dimensional baseline estimates, which is why starting points were added for those two; the rule that random starting points are also added when an added starting point arrives somewhere else has the same origin (a higher point found for the two-dimensional baseline estimate of the 110th Senate). For the other models these starting points found no higher point. In some chamber-Congresses, however, they arrived at a different, lower point; in the 8 of these where no starting points had been added in estimation (2 for the lopsided-vote estimate and 6 for its two-dimensional positions), twelve more random starting points were run, and none found a point higher than the one taken. The hierarchical IRT is solved from a single starting point, so whether its objective has other peaks has not been examined.",
+     "The computation was checked in two ways. First, the log posterior and its first and second derivatives were compared with separately written formulas and with numerical derivatives. Second, for four Senates (the 72nd, 80th, 100th and 115th) the estimates were compared with posterior means from Markov chain Monte Carlo (the R package pscl; Jackman 2024). The correlations with the baseline 1-D IRT range from 0.992 to 0.9999. Apart from the most extreme member of the 72nd Senate (44 votes used in the estimate), the largest difference between the standardized values is 0.22. For that member the posterior mode is 2.9 and the posterior mean 4.0, a large difference. For members whose position the votes pin down poorly on the outer side (few votes, or nearly always on the same side), the posterior has a long outer tail, and the mode lies inside the mean.",
+     "With the form of the model and the priors held fixed, one assumption is changed at a time: restricting the roll calls to lopsided ones (position from lopsided votes only); adding a party term to each roll call's equation (IRT with a party term); making the prior mean of the position a function of covariates (hierarchical IRT); using two dimensions (2-D IRT); and entering votes and cosponsorships on bills introduced in identical form in other chambers and Congresses into the same item (IRT bridged on identical bills). Differences between measures can then be read as differences in assumptions rather than in computation.",
+     "One-dimensional measures estimated Congress by Congress are standardized to mean 0 and standard deviation 1 within each chamber and Congress, with two exceptions: the IRT with a party term has mean 0 in each party and a within-party standard deviation of 1, and the deviation from the covariate prediction keeps the unit of the hierarchical IRT, so its own standard deviation is below 1. The baseline 1-D IRT is oriented like the first DW-NOMINATE dimension (conservative is positive), and the other one-dimensional measures are oriented to agree with the baseline 1-D IRT of the same chamber and Congress (the IRT with a party term is the exception: its sign is set from correlations computed within each party; see the note on that measure). The 2-D IRT is placed and oriented by rotating it toward the two DW-NOMINATE dimensions (see \"Number of dimensions\"). The IRT bridged on identical bills is standardized to mean 0 and standard deviation 1 over all member rows of every Congress and both chambers together (each member counted separately in each Congress), and oriented so that the Republican mean exceeds the Democratic mean."
+    ]
+   }
+  },
+  {
+   "id": "party",
+   "title": {
+    "ja": "党の影響を「統制する」とはどういうことか",
+    "en": "What it means to \"control for\" party"
+   },
+   "body": {
+    "ja": [
+     "両党がきれいに分かれる採決は、党が議員を縛っているという見方とも、同じ党の議員の選好がもともと似ているという見方とも両立する（Krehbiel 1993）。党の結束スコアのような党派投票の指標は、この 2 つを区別できない（Krehbiel 2000）。投票から推定した位置も同じ問題を抱えている。党の働きかけが投票を動かしていれば、それは推定値に入り込む。",
+     "このサイトには、党の影響を分けようとする 3 通りの推定を載せた。どれも、何かを仮定することで初めて分けている。",
+     "第 1 は、党が働きかけない採決だけで位置を推定するやり方である。Snyder and Groseclose (2000) は、大差のつく採決には党が働きかけないと仮定して位置を推定し、接戦の採決で党の効果を測った。これに対して McCarty, Poole, and Rosenthal (2001) は、この方法が穏健な議員の位置を偏らせ、党の影響を過大に見積もると批判している。このサイトの「大差の採決だけで推定した位置」と、時系列の「接戦の採決で党の係数が有意な割合」は、この方法を IRT に置き換えて作ったもので、原論文の推定値そのものではない。",
+     "第 2 は、採決ごとに党の項を置くやり方である。同じ位置の議員でも党が違えば賛否の確率が違ってよいとすると、両党の平均的な違いはすべて党の項に入り、位置として残るのは党の内側での違いだけになる。党の項には、党の働きかけも、1 次元の位置では表せない党派的な対立も、区別なく入る。したがってこの尺度は、「党の影響を除いた選好」としてではなく、「党の内側での相対的な位置」として読むのがよい。その軸は、党の中の左右の並びとは限らない。議会・議院によっては、両党の端にいる議員と中央寄りの議員を分ける軸になる（尺度の注記を参照）。",
+     "第 3 は、位置の事前分布に党・地域・在職期数を入れる階層モデルである。これは、党の影響を推定値から取り除く操作ではない。投票の多い議員の推定値はほとんど変わらない。得られるのは、位置のうち共変量で説明できる部分と、そこからのずれへの分解である。",
+     "投票から作った尺度を統制して党の効果を検定すると、尺度そのものが党の影響を含むので、党の効果が出にくい側に傾く（Hager and Talbert 2000; Lawrence, Maltzman, and Smith 2006）。DW-NOMINATE を擁護する側も、これが純粋な選好の尺度だとは主張していない（McCarty 2016）。選好を投票の外で測る研究（候補者への調査、票読みの記録など）は、このサイトの範囲の外にある。"
+    ],
+    "en": [
+     "A roll call that splits the parties cleanly is consistent both with parties disciplining their members and with members of a party simply having similar preferences (Krehbiel 1993). Indices of partisan voting such as the party unity score cannot separate the two (Krehbiel 2000). Positions estimated from votes share the problem: if party pressure moves votes, it enters the estimates.",
+     "This site offers three estimates that try to separate party influence. Each does so only by assuming something.",
+     "The first estimates positions only from votes on which parties do not press their members. Snyder and Groseclose (2000) assumed that parties do not press on lopsided votes, estimated positions from those votes, and measured the party effect on close votes. McCarty, Poole, and Rosenthal (2001) objected that the method biases the positions of moderates and overstates party influence. The measure \"Position from lopsided votes only\" and the series \"Close votes with a significant party coefficient\" recast that method with an IRT model; they are not the original authors' estimates.",
+     "The second puts a party term in each roll call's equation. If two members at the same position may differ in their probability of voting yea because they belong to different parties, every average difference between the parties goes into the party terms and only differences within each party remain as position. The party term takes in party pressure and any partisan division that one dimension cannot express, without distinguishing them. The measure is therefore best read as a position relative to one's own party, not as preference net of party influence. Its axis is not always the left-right ordering inside each party: in some chamber-Congresses it separates members at the two ends of the chamber from those nearer the middle (see the note on the measure).",
+     "The third is a hierarchical model with party, region and seniority in the prior for the position. This does not remove party influence from the estimates: for members with many votes the estimates hardly change. What it yields is a decomposition of the position into a part explained by the covariates and a deviation from it.",
+     "Tests of party effects that control for a score built from votes lean against finding party effects, because the score itself contains party influence (Hager and Talbert 2000; Lawrence, Maltzman, and Smith 2006). Defenders of DW-NOMINATE do not claim that it is a pure measure of preference either (McCarty 2016). Work that measures preferences outside the voting record, such as candidate surveys or whip counts, is beyond the scope of this site."
+    ]
+   }
+  },
+  {
+   "id": "bridge",
+   "title": {
+    "ja": "議会をまたいで比べる：つなぎ目",
+    "en": "Comparing across Congresses: bridges"
+   },
+   "body": {
+    "ja": [
+     "別々に推定した尺度には、共通の原点も単位も無い。ある議会の 0.5 と別の議会の 0.5 を比べるには、何かを固定しなければならない。何を固定するかは、推定の結果ではなく仮定である。",
+     "最も広く使われているのは、複数の議会に在職した議員をつなぎ目にするやり方である。Voteview の DW-NOMINATE は議員の位置を在職中一定と置き、Nokken–Poole は採決の側の母数を固定して議員の位置を議会ごとに推定し直す（Nokken and Poole 2004; Boche et al. 2018）。議員の位置の動き方に強い制約を置くことには、急な変化を捉えられないという批判があり（Caughey and Schickler 2016）、擁護する側もその弱さを認めている（McCarty 2016）。",
+     "もう 1 つは、議員ではなく法案をつなぎ目にするやり方である。Treier (2011) は、利益団体と、両院が同じ文面で採決した法案を使った。Asmussen and Jo (2016) は、別の議院や会期に出された同じ法案への投票と共同提案をつなぎ目にして、議員の動きについての仮定を外した。このサイトの「同一法案でつないだ IRT」は、この方式を、第 101〜117 議会に当てはめたものである。こちらは、同じ形で出された法案は、いつ、どちらの院で採決されても同じ意味を持ち、その共同提案は賛成と同じ向きの意思表示である、という別の仮定に頼る。",
+     "どちらの仮定が正しいかを決める外部の基準は無い。尺度がずれたのか、議員が全員動いたのかは、外部の基準が無ければ区別できない（Groseclose, Levitt, and Snyder 1999）。このサイトでは、つなぎ目を置かない推定（基本の 1 次元 IRT などの、議会・院ごとの推定）と、法案をつなぎ目にした推定を並べている。議員をつなぎ目にした推定（DW-NOMINATE と Nokken–Poole）は、Voteview で見られる。",
+     "このサイトでの作り方は次のとおりである。同じ議会の上下両院のあいだは、法案の記録にある「同じ形の法案（identical bill）」の関係でつないだ（第 112 議会までは THOMAS の時代の記録で、Asmussen and Jo が使ったのと同じ種類のもの）。議会をまたぐ同じ院のあいだは、提出時の正式の題名が完全に一致する法案を同じものとみなした。原論文は法案の記述の一致を見ており、題名の一致はその代わりである。10 語に満たない題名、1 つの議会・院で 3 件以上の法案が使っている題名、私法案の題名は、一般的すぎるので使っていない。こうしてつながる法案のどれかが、ある議会・院で採決を受けたときは、その議会・院で最後の、法案の通過を問う採決（無いときは、両院協議会の報告などの採決）の列に、ほかの議会・院に出された同じ形の法案の提案者と共同提案者を、賛成として入れた。共同提案が入った列は 1,799、入った記録はのべ 137,232 である。両院が同じ法案の両院協議会の報告を採決したときは、2 つの採決を 1 つの列にまとめた（拒否権の乗り越えの採決も同じ）。原論文の bridge votes（両院で同じ法案について行われた採決で、多くは両院協議会の報告）に当たるもので、このサイトでは、Voteview の記録で両院の採決に同じ法案の番号が付いているものだけをまとめている。第 101〜112 議会では議会ごとに 7〜33 列で、原論文の表（20〜55 件）より少ない。大統領の賛否の表明は、議会ごとに 1 行として入れており、同じ議会の上下両院をつなぐ。",
+     "この仮定には弱いところがある。提出時に同じ形だった法案も、委員会や本会議で書き換えられてから採決される。共同提案は賛成と同じ向きの意思表示として数えるが、共同提案しなかったことは何も表さないものとして扱う（原論文と同じ）。つなぎ目の数は院と議会によって大きく違い、ほかの議会・院とつながる列は、どの議会でも上院の方が下院より少ない（「議会・議院ごとの系列」で見られる）。両端の議会（第 101・117 議会）は片側にしかつなぎ目が無いので、原論文にならって、推定には入れるが値は表示しない。",
+     "もう 1 つの弱いところは、共同提案を賛成としてだけ入れることから来る。共同提案の記録は、共同提案した議員のいる議会の位置を、その法案の採決があった議会の、賛成の側へ引く。下院のこうした採決では、多くの場合、多数党が賛成の側に立つので、多数党が替わると、隣り合う 2 つの議会のあいだの記録（一方の議会の議員の共同提案で、もう一方の議会の採決の列に入ったもの）の多くが、同じ向きに引く。表示している第 102〜116 議会で、下院の多数党が替わった 4 回では、この記録の 89〜100% が同じ向きに引き、替わらなかった回では、最も高い回でも 67% だった。下院で、多数党が替わった議会の前後に、値の水準が両党そろってずれる（大きさは尺度の注記にある）のは、このためと考えられる。ただし、これは記録の向きとずれの向きがそろうことからの推測で、直接には確かめていない。原論文も、共同提案を同じように入れている。"
+    ],
+    "en": [
+     "Scales estimated separately share neither an origin nor a unit. To compare 0.5 in one Congress with 0.5 in another, something has to be held fixed, and what is held fixed is an assumption, not a result.",
+     "The most common choice is to use members who serve in more than one Congress as the bridge. Voteview's DW-NOMINATE holds each member's position constant over a career; Nokken–Poole holds the roll-call parameters fixed and re-estimates members' positions in each Congress (Nokken and Poole 2004; Boche et al. 2018). Strong restrictions on how members may move have been criticized for missing abrupt change (Caughey and Schickler 2016), a weakness that defenders concede (McCarty 2016).",
+     "The alternative is to bridge on bills rather than members. Treier (2011) used interest groups and bills voted on in identical form by both chambers. Asmussen and Jo (2016) bridged on votes and cosponsorship decisions on identical bills introduced in another chamber or session, dropping any assumption about how members move. \"IRT bridged on identical bills\" on this site applies this method to the 101st–117th Congresses. It relies on different assumptions: that a bill introduced in identical form means the same thing whenever and in whichever chamber it is voted on, and that cosponsoring it expresses the same side as voting yea.",
+     "No outside standard tells us which assumption is right. Without one, a shift in the scale cannot be told apart from a movement of all members (Groseclose, Levitt, and Snyder 1999). The site sets side by side estimates with no bridge (the baseline 1-D IRT and the other estimates made chamber by chamber and Congress by Congress) and an estimate bridged on bills. Estimates bridged on members (DW-NOMINATE and Nokken–Poole) are available from Voteview.",
+     "On this site the bridges are built as follows. Within a Congress, the two chambers are linked through the relation \"identical bill\" in the bill records (through the 112th Congress these are THOMAS-era records, the kind Asmussen and Jo used). Across Congresses within a chamber, bills whose official titles as introduced match exactly are treated as the same; the original compared bill descriptions, and the match of titles stands in for that. Titles of fewer than 10 words, titles used by three or more bills in one chamber and Congress, and the titles of private relief bills are too generic and are not used. When any of the bills so linked received a roll call in a chamber and Congress, the sponsor and cosponsors of the identical bills introduced in other chambers and Congresses enter, as yeas, the column of the last vote on passage in that chamber and Congress (or, if there was none, of another vote such as that on the conference report). Cosponsorships entered 1,799 columns, 137,232 records in all. Where both chambers voted on the conference report on the same bill (or on overriding a veto of it), the two roll calls form one column. These correspond to the bridge votes of the original (votes taken in both chambers on the same bill, most of them on conference reports); here only roll calls that carry the same bill number in both chambers' Voteview records are pooled. For the 101st–112th Congresses there are 7 to 33 such columns per Congress, fewer than the 20 to 55 in the original's table. Presidential positions enter as one row per Congress and link the two chambers of that Congress.",
+     "The assumptions have weak points. A bill introduced in identical form may be rewritten in committee or on the floor before it is voted on. Cosponsoring is counted as expressing the same side as a yea, while not cosponsoring is treated as expressing nothing (as in the original). The number of bridges varies greatly by chamber and Congress, and in every Congress the Senate has fewer columns tied to other chambers and Congresses than the House (see \"Chamber-level series\"). The first and last Congresses (101st and 117th) have bridges on one side only, so, as in the original, they are included in the estimate but their values are not shown.",
+     "A further weak point comes from entering cosponsorships as yeas only. A cosponsorship record pulls the position of the cosponsor's Congress toward the yea side of the Congress in which the bill was voted on. In the House the majority party is on the yea side of most of these votes, so when control changes, most of the records between the two adjacent Congresses (cosponsorships by members of one Congress entered in the columns of votes in the other) pull the same way. Over the displayed 102nd–116th Congresses, 89% to 100% of these records pull the same way at the four changes of control in the House, against 67% at the highest in the other transitions. This is presumably why, in the House, the level of the scores shifts for both parties together at changes of control (the sizes are given in the note on the measure). This is an inference from the agreement between the direction of the records and the direction of the shift; it has not been tested directly. The original enters cosponsorships in the same way."
+    ]
+   }
+  },
+  {
+   "id": "dimensions",
+   "title": {
+    "ja": "次元の数",
+    "en": "Number of dimensions"
+   },
+   "body": {
+    "ja": [
+     "米国議会の投票は、ほぼ 1 次元で説明できるとされてきた（Poole and Rosenthal 2001）。時系列の「正しく分類した票の割合」で、2 つめの次元を足すと説明がどれだけ増えるかを、議会ごとに見られる。",
+     "この次元の少なさが選好の構造なのか、党派対立の産物なのかは争われている。Aldrich, Montgomery, and Sparks (2014) は、複数の争点で両党が分かれていると、尺度化がそれらを 1 本の党派の軸にまとめてしまうことをシミュレーションで示した。Roberts, Smith, and Haptonstahl (2016) は、法案の単位で見ると 3 つ以上の次元が現れることが多いと報告している。",
+     "2 次元の推定では、軸の向きが投票からは決まらない（Shin, Lim, and Park 2025）。軸ごとの伸び縮みも同じである。このサイトでは、2 つの次元の散らばりをそろえたうえで、DW-NOMINATE の 2 つの次元に合わせて回転している。どちらも表示のための約束である。図の上で第 2 次元が第 1 次元と同じだけ広がって見えても、投票の説明に同じだけ効いているわけではない。"
+    ],
+    "en": [
+     "Voting in the U.S. Congress has long been described as almost one-dimensional (Poole and Rosenthal 2001). The series \"Votes correctly classified\" in the time-series view shows, Congress by Congress, how much a second dimension adds.",
+     "Whether this low dimensionality reflects the structure of preferences or is a by-product of partisan conflict is contested. Aldrich, Montgomery, and Sparks (2014) showed by simulation that when the parties divide on several issues, scaling folds those issues into a single partisan axis. Roberts, Smith, and Haptonstahl (2016) report that three or more dimensions often appear when voting is analysed bill by bill.",
+     "In a two-dimensional estimate the votes do not fix the orientation of the axes (Shin, Lim, and Park 2025), nor their relative scale. The site gives the two dimensions the same spread and then rotates the solution to match the two DW-NOMINATE dimensions; both steps are conventions of presentation. A second dimension that looks as spread out as the first on the plot does not explain as much of the voting."
+    ]
+   }
+  },
+  {
+   "id": "comparability",
+   "title": {
+    "ja": "比べられる範囲",
+    "en": "What can be compared"
+   },
+   "body": {
+    "ja": [
+     "同じ議会・議院の中での議員の並びは、どの尺度でも比べられる。",
+     "党のあいだの距離は、「党の項を入れた IRT」と「階層 IRT の、共変量からのずれ」では意味を持たない。どちらも党の平均の差を取り除いているからである。",
+     "値の水準を議会のあいだで比べられるのは、同一法案でつないだ IRT（法案についての仮定のもとで、第 102〜116 議会）と、党の結束スコア（定義が同じという意味で）だけである。同一法案でつないだ IRT でも、上院の水準は、下院より少ないつなぎ目に頼っている。また下院では、多数党が替わった議会の前後で、水準が両党そろってずれる（尺度の注記を参照）ので、多数党が違う議会のあいだの比較には注意が要る。議会ごとに推定した尺度では、党のあいだの距離は「その議会の標準偏差の何倍か」を表すにとどまる。",
+     "上院と下院を同じ尺度で比べられるのは、同一法案でつないだ IRT だけである。それ以外は、院ごとに別々に標準化している。この尺度で両院をつなぐのは、同じ議会の両院に出された同じ形の法案の共同提案、両院でまとめた両院協議会の報告の採決、大統領の賛否の表明で、両院の水準の違いは、これらに頼っている。",
+     "尺度が違えば単位も違う。時系列で尺度を重ねるときは、最初の議会を 100 とする指数にして、動きの向きと比を見るのがよい。"
+    ],
+    "en": [
+     "The ordering of members within one chamber and Congress can be compared on every measure.",
+     "The distance between the parties has no meaning for \"IRT with a party term\" or for \"Hierarchical IRT: deviation from the covariate prediction\"; both remove the difference between the party means.",
+     "Levels can be compared across Congresses only for the IRT bridged on identical bills (on its assumptions about bills, 102nd–116th Congresses) and for the party unity score (in the sense that its definition is the same). Even for the IRT bridged on identical bills, Senate levels rest on fewer bridges than House levels; in the House, moreover, the level shifts for both parties together where majority control changed (see the note on the measure), so comparisons between Congresses with different majorities need care. For measures estimated Congress by Congress, the distance between the parties says only how many standard deviations of that Congress separate them.",
+     "The Senate and the House are on one scale only for the IRT bridged on identical bills; the other measures are standardized separately in each chamber. On this measure the two chambers are linked by cosponsorships of identical bills introduced in both chambers of a Congress, by conference-report votes pooled across the chambers, and by presidential positions, and differences in level between the chambers rest on these links.",
+     "Different measures have different units. When overlaying measures in the time-series view, index them to 100 at the first Congress and read the direction and the ratio of change."
+    ]
+   }
+  },
+  {
+   "id": "limits",
+   "title": {
+    "ja": "限界と注意",
+    "en": "Limits and cautions"
+   },
+   "body": {
+    "ja": [
+     "推定に使えるのは、記録された採決だけである。1891–1994 年に成立した法律のうち記録投票があったのは、下院で 11.9%、上院で 7.9% にとどまる（Clinton and Lapinski 2008）。どの採決が記録されるかは制度と戦略で変わる。たとえば下院では、1971 年に全院委員会の記録投票が始まり、修正案の採決が大きく増えた（Roberts and Smith 2003）。多数党による議題の選別も推定値に影響しうる（Stiglitz and Weingast 2010; Clinton 2020）。",
+     "値は点推定（事後モード）である。事後分布の広がりは計算していないので、このサイトでは区間を表示していない。階層 IRT に使った変分法にもとづく標準誤差は、小さすぎることが多いとされる（Imai, Lo, and Olmsted 2016）。位置の近い議員どうしの順位には、意味を読み込みすぎないほうがよい。ほとんどの採決で同じ側に投票する議員の位置は、「十分に外側にいる」ことまでしか投票からは決まらず、値は事前分布に左右される。",
+     "採決や議員が少ない議会・議院では、推定が不安定になる。条件を満たさないところには値を出していない（各尺度の注記を参照）。第 119 議会は会期の途中なので、値は今後変わる。",
+     "民主党・共和党以外の議員が多い時期は、2 つの党を前提にした指標（党の結束スコア、党の項を入れた IRT）の対象から外れる議員が多い。"
+    ],
+    "en": [
+     "Only recorded votes can be used. Of the laws enacted in 1891–1994, only 11.9% in the House and 7.9% in the Senate received a recorded vote (Clinton and Lapinski 2008). Which votes are recorded depends on rules and strategy: in the House, for example, recorded votes in the Committee of the Whole began in 1971 and votes on amendments rose sharply (Roberts and Smith 2003). Agenda setting by the majority party can also affect the estimates (Stiglitz and Weingast 2010; Clinton 2020).",
+     "Values are point estimates (posterior modes). The spread of the posterior is not computed, so the site shows no intervals; standard errors based on a variational posterior, the method used for the hierarchical IRT, are often too small (Imai, Lo, and Olmsted 2016). Not much should be read into the ordering of members whose positions are close. For a member who is nearly always on the same side, the votes determine only that the position is far enough out, and the value depends on the prior.",
+     "Estimates are unstable where a chamber and Congress has few roll calls or few members. No value is given where the conditions are not met (see the notes on each measure). The 119th Congress is still in session, so its values will change.",
+     "In periods with many members outside the two major parties, many members fall outside the measures that presuppose two parties (the party unity score and the IRT with a party term)."
+    ]
+   }
+  },
+  {
+   "id": "cite",
+   "title": {
+    "ja": "出所と引用",
+    "en": "Sources and citation"
+   },
+   "body": {
+    "ja": [
+     "このサイトの値は、Voteview の投票と議員の記録（下の文献の Lewis et al. 2026）から計算したものである。値を使うときは、もとの記録の出所として Voteview も引用してほしい。DW-NOMINATE などの Voteview のスコアは、Voteview から入手してほしい。",
+     "このサイトで推定した値は、下の「データのダウンロード」から CSV で取得できる。値は版によって変わることがあるので、使うときは生成日を控えておくとよい。"
+    ],
+    "en": [
+     "The values on this site are computed from Voteview's records of votes and members (Lewis et al. 2026 in the references below). When using them, please cite Voteview as the source of the underlying records as well. Voteview's own scores, such as DW-NOMINATE, should be obtained from Voteview.",
+     "The values estimated for this site can be downloaded as CSV files under \"Data downloads\" below. Values may change between versions, so note the generation date when you use them."
+    ]
+   }
+  }
+ ],
+ "references": [
+  {
+   "key": "Aldrich2014",
+   "text": "Aldrich, John H., Jacob M. Montgomery, and David B. Sparks. 2014. \"Polarization and Ideology: Partisan Sources of Low Dimensionality in Scaled Roll Call Analyses.\" Political Analysis 22 (4): 435–456."
+  },
+  {
+   "key": "Asmussen2016",
+   "text": "Asmussen, Nicole, and Jinhee Jo. 2016. \"Anchors Away: A New Approach for Estimating Ideal Points Comparable across Time and Chambers.\" Political Analysis 24 (2): 172–188."
+  },
+  {
+   "key": "Boche2018",
+   "text": "Boche, Adam, Jeffrey B. Lewis, Aaron Rudkin, and Luke Sonnet. 2018. \"The New Voteview.com: Preserving and Continuing Keith Poole's Infrastructure for Scholars, Students and Observers of Congress.\" Public Choice 176 (1–2): 17–32."
+  },
+  {
+   "key": "Caughey2016",
+   "text": "Caughey, Devin, and Eric Schickler. 2016. \"Substance and Change in Congressional Ideology: NOMINATE and Its Alternatives.\" Studies in American Political Development 30 (2): 128–146."
+  },
+  {
+   "key": "Clinton2020",
+   "text": "Clinton, Joshua D. 2020. \"The Effect of Majority Party Agenda Setting on Roll Calls.\" Public Choice 185 (3–4): 459–483."
+  },
+  {
+   "key": "Clinton2004",
+   "text": "Clinton, Joshua, Simon Jackman, and Douglas Rivers. 2004. \"The Statistical Analysis of Roll Call Data.\" American Political Science Review 98 (2): 355–370."
+  },
+  {
+   "key": "Clinton2008",
+   "text": "Clinton, Joshua D., and John Lapinski. 2008. \"Laws and Roll Calls in the U.S. Congress, 1891–1994.\" Legislative Studies Quarterly 33 (4): 511–541."
+  },
+  {
+   "key": "Groseclose1999",
+   "text": "Groseclose, Tim, Steven D. Levitt, and James M. Snyder. 1999. \"Comparing Interest Group Scores across Time and Chambers: Adjusted ADA Scores for the U.S. Congress.\" American Political Science Review 93 (1): 33–50."
+  },
+  {
+   "key": "Hager2000",
+   "text": "Hager, Gregory L., and Jeffery C. Talbert. 2000. \"Look for the Party Label: Party Influences on Voting in the U.S. House.\" Legislative Studies Quarterly 25 (1): 75–99."
+  },
+  {
+   "key": "Imai2016",
+   "text": "Imai, Kosuke, James Lo, and Jonathan Olmsted. 2016. \"Fast Estimation of Ideal Points with Massive Data.\" American Political Science Review 110 (4): 631–656."
+  },
+  {
+   "key": "Jackman2024",
+   "text": "Jackman, Simon. 2024. pscl: Classes and Methods for R Developed in the Political Science Computational Laboratory. Sydney, Australia. R package version 1.5.9. https://github.com/atahk/pscl/"
+  },
+  {
+   "key": "Krehbiel1993",
+   "text": "Krehbiel, Keith. 1993. \"Where's the Party?\" British Journal of Political Science 23 (2): 235–266."
+  },
+  {
+   "key": "Krehbiel2000",
+   "text": "Krehbiel, Keith. 2000. \"Party Discipline and Measures of Partisanship.\" American Journal of Political Science 44 (2): 212–227."
+  },
+  {
+   "key": "Lawrence2006",
+   "text": "Lawrence, Eric D., Forrest Maltzman, and Steven S. Smith. 2006. \"Who Wins? Party Effects in Legislative Voting.\" Legislative Studies Quarterly 31 (1): 33–69."
+  },
+  {
+   "key": "Lewis2026",
+   "text": "Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2026. Voteview: Congressional Roll-Call Votes Database. https://voteview.com/"
+  },
+  {
+   "key": "McCarty2016",
+   "text": "McCarty, Nolan. 2016. \"In Defense of DW-NOMINATE.\" Studies in American Political Development 30 (2): 172–184."
+  },
+  {
+   "key": "McCarty2001",
+   "text": "McCarty, Nolan, Keith T. Poole, and Howard Rosenthal. 2001. \"The Hunt for Party Discipline in Congress.\" American Political Science Review 95 (3): 673–687."
+  },
+  {
+   "key": "Nokken2004",
+   "text": "Nokken, Timothy P., and Keith T. Poole. 2004. \"Congressional Party Defection in American History.\" Legislative Studies Quarterly 29 (4): 545–568."
+  },
+  {
+   "key": "PooleRosenthal2001",
+   "text": "Poole, Keith T., and Howard Rosenthal. 2001. \"D-Nominate after 10 Years: A Comparative Update to Congress: A Political-Economic History of Roll-Call Voting.\" Legislative Studies Quarterly 26 (1): 5–29."
+  },
+  {
+   "key": "Roberts2003",
+   "text": "Roberts, Jason M., and Steven S. Smith. 2003. \"Procedural Contexts, Party Strategy, and Conditional Party Voting in the U.S. House of Representatives, 1971–2000.\" American Journal of Political Science 47 (2): 305–317."
+  },
+  {
+   "key": "Roberts2016",
+   "text": "Roberts, Jason M., Steven S. Smith, and Stephen R. Haptonstahl. 2016. \"The Dimensionality of Congressional Voting Reconsidered.\" American Politics Research 44 (5): 794–815."
+  },
+  {
+   "key": "Shin2025jasa",
+   "text": "Shin, Sooahn, Johan Lim, and Jong Hee Park. 2025. \"ℓ1-based Bayesian Ideal Point Model for Multidimensional Politics.\" Journal of the American Statistical Association 120 (550): 631–644."
+  },
+  {
+   "key": "Snyder2000",
+   "text": "Snyder, James M., and Tim Groseclose. 2000. \"Estimating Party Influence in Congressional Roll-Call Voting.\" American Journal of Political Science 44 (2): 193–211."
+  },
+  {
+   "key": "Stiglitz2010",
+   "text": "Stiglitz, Edward H., and Barry R. Weingast. 2010. \"Agenda Control in Congress: Evidence from Cutpoint Estimates and Ideal Point Uncertainty.\" Legislative Studies Quarterly 35 (2): 157–185."
+  },
+  {
+   "key": "Treier2011",
+   "text": "Treier, Shawn. 2011. \"Comparing Ideal Points Across Institutions and Time.\" American Politics Research 39 (5): 804–831."
+  }
+ ]
+}

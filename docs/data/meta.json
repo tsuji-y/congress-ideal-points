@@ -1,0 +1,981 @@
+{
+  "schema_version": 1,
+  "mock": false,
+  "generated_at": "2026-12-06T18:14:28+09:00",
+  "congress_min": 46,
+  "congress_max": 119,
+  "congresses": [
+    {
+      "congress": 46,
+      "start_year": 1879,
+      "end_year": 1881
+    },
+    {
+      "congress": 47,
+      "start_year": 1881,
+      "end_year": 1883
+    },
+    {
+      "congress": 48,
+      "start_year": 1883,
+      "end_year": 1885
+    },
+    {
+      "congress": 49,
+      "start_year": 1885,
+      "end_year": 1887
+    },
+    {
+      "congress": 50,
+      "start_year": 1887,
+      "end_year": 1889
+    },
+    {
+      "congress": 51,
+      "start_year": 1889,
+      "end_year": 1891
+    },
+    {
+      "congress": 52,
+      "start_year": 1891,
+      "end_year": 1893
+    },
+    {
+      "congress": 53,
+      "start_year": 1893,
+      "end_year": 1895
+    },
+    {
+      "congress": 54,
+      "start_year": 1895,
+      "end_year": 1897
+    },
+    {
+      "congress": 55,
+      "start_year": 1897,
+      "end_year": 1899
+    },
+    {
+      "congress": 56,
+      "start_year": 1899,
+      "end_year": 1901
+    },
+    {
+      "congress": 57,
+      "start_year": 1901,
+      "end_year": 1903
+    },
+    {
+      "congress": 58,
+      "start_year": 1903,
+      "end_year": 1905
+    },
+    {
+      "congress": 59,
+      "start_year": 1905,
+      "end_year": 1907
+    },
+    {
+      "congress": 60,
+      "start_year": 1907,
+      "end_year": 1909
+    },
+    {
+      "congress": 61,
+      "start_year": 1909,
+      "end_year": 1911
+    },
+    {
+      "congress": 62,
+      "start_year": 1911,
+      "end_year": 1913
+    },
+    {
+      "congress": 63,
+      "start_year": 1913,
+      "end_year": 1915
+    },
+    {
+      "congress": 64,
+      "start_year": 1915,
+      "end_year": 1917
+    },
+    {
+      "congress": 65,
+      "start_year": 1917,
+      "end_year": 1919
+    },
+    {
+      "congress": 66,
+      "start_year": 1919,
+      "end_year": 1921
+    },
+    {
+      "congress": 67,
+      "start_year": 1921,
+      "end_year": 1923
+    },
+    {
+      "congress": 68,
+      "start_year": 1923,
+      "end_year": 1925
+    },
+    {
+      "congress": 69,
+      "start_year": 1925,
+      "end_year": 1927
+    },
+    {
+      "congress": 70,
+      "start_year": 1927,
+      "end_year": 1929
+    },
+    {
+      "congress": 71,
+      "start_year": 1929,
+      "end_year": 1931
+    },
+    {
+      "congress": 72,
+      "start_year": 1931,
+      "end_year": 1933
+    },
+    {
+      "congress": 73,
+      "start_year": 1933,
+      "end_year": 1935
+    },
+    {
+      "congress": 74,
+      "start_year": 1935,
+      "end_year": 1937
+    },
+    {
+      "congress": 75,
+      "start_year": 1937,
+      "end_year": 1939
+    },
+    {
+      "congress": 76,
+      "start_year": 1939,
+      "end_year": 1941
+    },
+    {
+      "congress": 77,
+      "start_year": 1941,
+      "end_year": 1943
+    },
+    {
+      "congress": 78,
+      "start_year": 1943,
+      "end_year": 1945
+    },
+    {
+      "congress": 79,
+      "start_year": 1945,
+      "end_year": 1947
+    },
+    {
+      "congress": 80,
+      "start_year": 1947,
+      "end_year": 1949
+    },
+    {
+      "congress": 81,
+      "start_year": 1949,
+      "end_year": 1951
+    },
+    {
+      "congress": 82,
+      "start_year": 1951,
+      "end_year": 1953
+    },
+    {
+      "congress": 83,
+      "start_year": 1953,
+      "end_year": 1955
+    },
+    {
+      "congress": 84,
+      "start_year": 1955,
+      "end_year": 1957
+    },
+    {
+      "congress": 85,
+      "start_year": 1957,
+      "end_year": 1959
+    },
+    {
+      "congress": 86,
+      "start_year": 1959,
+      "end_year": 1961
+    },
+    {
+      "congress": 87,
+      "start_year": 1961,
+      "end_year": 1963
+    },
+    {
+      "congress": 88,
+      "start_year": 1963,
+      "end_year": 1965
+    },
+    {
+      "congress": 89,
+      "start_year": 1965,
+      "end_year": 1967
+    },
+    {
+      "congress": 90,
+      "start_year": 1967,
+      "end_year": 1969
+    },
+    {
+      "congress": 91,
+      "start_year": 1969,
+      "end_year": 1971
+    },
+    {
+      "congress": 92,
+      "start_year": 1971,
+      "end_year": 1973
+    },
+    {
+      "congress": 93,
+      "start_year": 1973,
+      "end_year": 1975
+    },
+    {
+      "congress": 94,
+      "start_year": 1975,
+      "end_year": 1977
+    },
+    {
+      "congress": 95,
+      "start_year": 1977,
+      "end_year": 1979
+    },
+    {
+      "congress": 96,
+      "start_year": 1979,
+      "end_year": 1981
+    },
+    {
+      "congress": 97,
+      "start_year": 1981,
+      "end_year": 1983
+    },
+    {
+      "congress": 98,
+      "start_year": 1983,
+      "end_year": 1985
+    },
+    {
+      "congress": 99,
+      "start_year": 1985,
+      "end_year": 1987
+    },
+    {
+      "congress": 100,
+      "start_year": 1987,
+      "end_year": 1989
+    },
+    {
+      "congress": 101,
+      "start_year": 1989,
+      "end_year": 1991
+    },
+    {
+      "congress": 102,
+      "start_year": 1991,
+      "end_year": 1993
+    },
+    {
+      "congress": 103,
+      "start_year": 1993,
+      "end_year": 1995
+    },
+    {
+      "congress": 104,
+      "start_year": 1995,
+      "end_year": 1997
+    },
+    {
+      "congress": 105,
+      "start_year": 1997,
+      "end_year": 1999
+    },
+    {
+      "congress": 106,
+      "start_year": 1999,
+      "end_year": 2001
+    },
+    {
+      "congress": 107,
+      "start_year": 2001,
+      "end_year": 2003
+    },
+    {
+      "congress": 108,
+      "start_year": 2003,
+      "end_year": 2005
+    },
+    {
+      "congress": 109,
+      "start_year": 2005,
+      "end_year": 2007
+    },
+    {
+      "congress": 110,
+      "start_year": 2007,
+      "end_year": 2009
+    },
+    {
+      "congress": 111,
+      "start_year": 2009,
+      "end_year": 2011
+    },
+    {
+      "congress": 112,
+      "start_year": 2011,
+      "end_year": 2013
+    },
+    {
+      "congress": 113,
+      "start_year": 2013,
+      "end_year": 2015
+    },
+    {
+      "congress": 114,
+      "start_year": 2015,
+      "end_year": 2017
+    },
+    {
+      "congress": 115,
+      "start_year": 2017,
+      "end_year": 2019
+    },
+    {
+      "congress": 116,
+      "start_year": 2019,
+      "end_year": 2021
+    },
+    {
+      "congress": 117,
+      "start_year": 2021,
+      "end_year": 2023
+    },
+    {
+      "congress": 118,
+      "start_year": 2023,
+      "end_year": 2025
+    },
+    {
+      "congress": 119,
+      "start_year": 2025,
+      "end_year": 2027
+    }
+  ],
+  "parties": [
+    {
+      "key": "D",
+      "code": 100,
+      "label": {
+        "ja": "民主党",
+        "en": "Democrat"
+      }
+    },
+    {
+      "key": "R",
+      "code": 200,
+      "label": {
+        "ja": "共和党",
+        "en": "Republican"
+      }
+    },
+    {
+      "key": "O",
+      "code": null,
+      "label": {
+        "ja": "その他",
+        "en": "Other"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "voteview",
+      "label": {
+        "ja": "Voteview（点呼投票、議員名簿、大統領の賛否の表明）",
+        "en": "Voteview (roll-call votes, member list, presidential positions)"
+      },
+      "url": "https://voteview.com/data",
+      "retrieved": "2026-12-05"
+    },
+    {
+      "id": "billstatus",
+      "label": {
+        "ja": "法案の記録（提案者と共同提案者、同じ形の関連法案、提出時の題名。ProPublica の法案の一括データ。第 101〜117 議会）",
+        "en": "Bill records (sponsors and cosponsors, related bills marked as identical, titles as introduced; ProPublica bulk bill data; 101st–117th Congresses)"
+      },
+      "url": null,
+      "retrieved": null
+    },
+    {
+      "id": "legislators",
+      "label": {
+        "ja": "議員の番号の対応表（@unitedstates/congress-legislators）",
+        "en": "Member identifier crosswalk (@unitedstates/congress-legislators)"
+      },
+      "url": "https://unitedstates.github.io/congress-legislators/",
+      "retrieved": "2026-12-05"
+    }
+  ],
+  "groups": [
+    {
+      "id": "party",
+      "label": {
+        "ja": "党派的な投票",
+        "en": "Partisan voting"
+      }
+    },
+    {
+      "id": "base",
+      "label": {
+        "ja": "基本の推定（つなぎ目なし）",
+        "en": "Baseline estimate (no bridging)"
+      }
+    },
+    {
+      "id": "multidim",
+      "label": {
+        "ja": "多次元の推定",
+        "en": "Multidimensional estimate"
+      }
+    },
+    {
+      "id": "control",
+      "label": {
+        "ja": "党などを統制した推定",
+        "en": "Estimates that control for party"
+      }
+    },
+    {
+      "id": "bridge",
+      "label": {
+        "ja": "議会と院をまたぐ推定（同一法案でつなぐ）",
+        "en": "Estimate across Congresses and chambers (bridged on identical bills)"
+      }
+    }
+  ],
+  "measures": [
+    {
+      "id": "pu",
+      "group": "party",
+      "label": {
+        "ja": "党の結束スコア（Party unity score）",
+        "en": "Party unity score"
+      },
+      "desc": {
+        "ja": "民主党の多数派と共和党の多数派が反対の側に立った採決（党の結束が問われた採決）のうち、自分の党の多数派と同じ側に投票した割合（%）。",
+        "en": "Among roll calls on which a majority of Democrats opposed a majority of Republicans (party unity votes), the percentage on which the member voted with the majority of their own party."
+      },
+      "notes": {
+        "ja": "分母は、その議員が賛否を投じた採決だけで、欠席は数えない。ペアと態度の表明は賛否に含める。算出の手順は Voteview が公開しているものに合わせてある。Voteview が配っている議員ごとのスコア（2026 年 12 月 6 日に取得）と突き合わせると、両方にある第 46〜119 議会の議員（のべ 38,545 人）のうち 37,729 人で、党の結束が問われた採決の数と値が一致した。289 人は、採決の数は一致するが 10 件に満たないので、このサイトでは値を出していない。残る 527 人は第 119 議会の議員で、Voteview の値はそれより前の採決（下院は 2026 年 9 月 16 日、上院は 9 月 30 日まで）で計算されている。同じ期間に限って数え直すと、38,545 人のすべてで一致する。各党の多数派がどちらの側だったかは、この手順どおり、州を代表しない代表を含む、記録のある全議員の賛否で数えている（代表を除いて数え直しても、該当の採決が変わるのは下院の第 110 議会の 1 件だけである）。賛否を投じた該当の採決が 10 件に満たない議員と、民主党・共和党以外の議員には値が無い。値が高いことは、党の規律が強いことからも、同じ党の議員の選好が似ていることからも生じ、この指標だけでは区別できない（Krehbiel 2000）。どの採決が記録されるかは時期によって変わるので、水準を遠い時期どうしで比べるときには注意が要る。",
+        "en": "The denominator counts only the party unity votes on which the member cast a yea or nay; absences are left out. Paired and announced positions count as yeas and nays. The procedure follows the one Voteview publishes. Compared with the member scores Voteview distributes (retrieved on December 6, 2026), the number of party unity votes and the score agree for 37,729 of the 38,545 member-Congresses (46th–119th) present in both. For another 289 the counts agree but fall below 10, so no value is shown here. The remaining 527 are members of the 119th Congress, whose Voteview scores are computed from earlier roll calls (through September 16, 2026, in the House, and through September 30 in the Senate); restricted to the same period, all 38,545 agree. As in that procedure, each party's majority side is counted over all members with a recorded vote, including the delegates who do not represent a state (leaving them out changes the set of party unity votes by a single roll call, in the House of the 110th Congress). No value is given to members who voted on fewer than 10 party unity votes or who belong to neither major party. A high score can come from strong party discipline or from like-minded members, and the score alone cannot tell the two apart (Krehbiel 2000). Which votes are recorded changes over time, so levels in distant periods should be compared with care."
+      },
+      "columns": [
+        "pu"
+      ],
+      "kind": "percent",
+      "time_comparable": "definition",
+      "between_party": false,
+      "status": "final",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "irt1",
+      "group": "base",
+      "label": {
+        "ja": "基本の 1 次元 IRT（議会ごと）",
+        "en": "Baseline 1-D IRT (Congress by Congress)"
+      },
+      "desc": {
+        "ja": "議会・議院ごとに別々に推定した 1 次元のプロビット IRT（Clinton, Jackman, and Rivers 2004 のモデル）。その議会・議院の中で平均 0・標準偏差 1 にそろえ、保守の側が正になるように向きを決めている。",
+        "en": "A one-dimensional probit IRT model (the model of Clinton, Jackman, and Rivers 2004), estimated separately for each chamber in each Congress. Within each chamber and Congress the scores have mean 0 and standard deviation 1, and the conservative side is positive."
+      },
+      "notes": {
+        "ja": "ほかの推定の出発点になる尺度で、つなぎ目も統制も置いていない。議会ごとに原点と単位を決め直すので、値の水準を議会のあいだで比べることはできない。比べられるのは、同じ議会・議院の中での議員の並びと、標準偏差を単位にした党のあいだの距離である。推定に使うのは、少数の側が賛否の 2.5% 以上を占めた採決と、そうした採決で 20 票以上を投じた議員。向きは、DW-NOMINATE の第 1 次元との相関が正になるように決めた。対立の軸が 1 本にまとまらない時期には、1 次元の推定がどの軸を拾うかが尺度によって違ってくるので、DW-NOMINATE の第 1 次元との相関が下がる（「議会・議院ごとの系列」で見られる）。",
+        "en": "This is the starting point for the other estimates: it uses no bridge and no controls. The origin and the unit are set anew in each Congress, so levels cannot be compared across Congresses. What can be compared is the ordering of members within a chamber and Congress, and the distance between the parties in standard-deviation units. The estimate uses roll calls on which the losing side had at least 2.5% of the yeas and nays, and members who cast at least 20 votes on those roll calls. The sign is chosen so that the correlation with the first DW-NOMINATE dimension is positive. In periods when conflict did not line up on a single axis, one-dimensional estimates differ in which axis they pick up, and the correlation with the first DW-NOMINATE dimension falls (see \"Chamber-level series\")."
+      },
+      "columns": [
+        "irt1"
+      ],
+      "kind": "position",
+      "time_comparable": "none",
+      "between_party": true,
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "irt2",
+      "group": "multidim",
+      "label": {
+        "ja": "2 次元 IRT（議会ごと）",
+        "en": "2-D IRT (Congress by Congress)"
+      },
+      "desc": {
+        "ja": "基本の IRT を 2 次元にしたもの。議会・議院ごとに別々に推定している。",
+        "en": "The two-dimensional version of the baseline IRT model, estimated separately for each chamber in each Congress."
+      },
+      "notes": {
+        "ja": "2 次元のモデルでは、軸の向き（回転）が投票からは決まらない（Shin, Lim, and Park 2025）。軸ごとの伸び縮みと傾きも同じで、位置をどう線形に変換しても、採決の側の母数を逆に動かせば、賛否の確率は変わらない。ここでは、1 次元のときの「平均 0・標準偏差 1」に当たる約束として、2 つの次元がどちらも標準偏差 1 で互いに無相関になるように配置を直し、そのうえで、DW-NOMINATE の 2 つの次元（それぞれ標準化したもの）にいちばん近くなるように、回転と反転を施した（直交プロクラステス。DW-NOMINATE の値がある議員で求める。2 つの次元との相関の和を最大にすることに、ほぼ当たる）。どれを第 1 次元と呼ぶかは表示上の約束である。\n\n2 つの次元の散らばりを同じにそろえているので、第 2 次元が投票の説明にどれだけ効いているかは、図の広がりからは読めない。「議会・議院ごとの系列」の、正しく分類した票の割合（1 次元と 2 次元の差）を見てほしい。第 2 次元と DW-NOMINATE の第 2 次元の相関が 0.5 に満たない議会・議院が、148 のうち 33（下院 13、上院 20）ある。そこでは、2 つの推定の第 2 次元が同じものを測っているとは言えない。\n\n2 次元のモデルでは、事後分布の山が 1 つとは限らない。出発点は、EM の解、乱数で作った 3 つ、DW-NOMINATE の 2 つの次元の値を並べた配置の 5 つである。148 の議会・議院のうち 20 では、これらが同じ点に着かなかったので、乱数の出発点を 12 個足した（下院の第 48・55・59・60・70・80・105・110・115・119 議会、上院の第 51・56・57・58・107・110・113・117・118・119 議会）。どの議会・議院でも、着いた点のうち対数事後確率が最大の点を採っている。このうち第 58・110 議会の上院では、採った点は、足した出発点で初めて見つかった。第 48 議会の下院と第 119 議会の上院では、EM の解と乱数の出発点を合わせた 16 個のうち、採った点に着いたのは 1 つだけだった（DW-NOMINATE の配置からの出発点も、同じ点に着いた）。こうした議会・議院の値は、ほかより不確かである（「推定のモデルと計算」を参照）。値の水準は議会のあいだで比べられない。",
+        "en": "In a two-dimensional model the votes do not determine the orientation of the axes (Shin, Lim, and Park 2025). The same holds for stretching and shearing: any linear transformation of the positions leaves the vote probabilities unchanged once the roll-call parameters are transformed the opposite way. As the counterpart of \"mean 0, standard deviation 1\" in one dimension, we transform the solution so that both dimensions have standard deviation 1 and are uncorrelated, and then apply the rotation and reflection that bring it closest to the two DW-NOMINATE dimensions, each standardized (an orthogonal Procrustes fit computed on the members who have DW-NOMINATE scores; this is nearly the same as maximizing the sum of the correlations with the two dimensions). Which axis is called the first dimension is a convention of presentation.\n\nBecause the two dimensions are given the same spread, the plot does not show how much the second dimension matters for voting; for that, see the share of votes correctly classified (one versus two dimensions) under \"Chamber-level series\". In 33 of the 148 chamber-Congresses (13 in the House, 20 in the Senate) the correlation between the second dimension and the second DW-NOMINATE dimension is below 0.5; there the second dimensions of the two estimates cannot be said to measure the same thing.\n\nThe posterior of a two-dimensional model need not have a single peak. There are five starting points: the EM solution, three random ones, and the configuration given by the two DW-NOMINATE dimensions. In 20 of the 148 chamber-Congresses these did not all arrive at the same point, so twelve more random starting points were added (the 48th, 55th, 59th, 60th, 70th, 80th, 105th, 110th, 115th and 119th Houses and the 51st, 56th, 57th, 58th, 107th, 110th, 113th, 117th, 118th and 119th Senates). In every chamber and Congress the point taken is the one with the highest log posterior among those reached. In the 58th and 110th Senates the point taken was found only by the added starting points. In the 48th House and the 119th Senate only one of the 16 starting points made up of the EM solution and the random ones arrived at the point taken (the DW-NOMINATE starting point arrived there as well). The values for these chamber-Congresses are less certain than the others (see \"Model and computation\"). Levels cannot be compared across Congresses."
+      },
+      "columns": [
+        "irt2_d1",
+        "irt2_d2"
+      ],
+      "kind": "position",
+      "time_comparable": "none",
+      "between_party": true,
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "sg",
+      "group": "control",
+      "label": {
+        "ja": "大差の採決だけで推定した位置",
+        "en": "Position from lopsided votes only"
+      },
+      "desc": {
+        "ja": "大差のついた採決だけを使って推定した 1 次元の位置。結果の見えている採決には党は働きかけない、という Snyder and Groseclose (2000) の仮定にもとづいて、党の働きかけを受けていない位置を取り出そうとする。",
+        "en": "A one-dimensional position estimated from lopsided roll calls only. It rests on the assumption of Snyder and Groseclose (2000) that parties do not press their members on votes whose outcome is not in doubt, and so tries to recover positions free of party pressure."
+      },
+      "notes": {
+        "ja": "大差の採決の定義は原論文と同じで、賛成が 65% を超えるか 35% に満たない採決（1 つの党が議席の 62% を超える議会・議院では 70% と 30%）。このサイトでは、そのうち、少数の側が賛否の 2.5% 以上を占めた採決（基本の推定と同じ条件）だけを使う。原論文は複数の因子を持つ線形のモデルで推定するが、ここでは基本の推定と同じ 1 次元の IRT を使っているので、原論文の推定値そのものではない。\n\n原論文にならって、1 つの党が議席の 68% を超える議会・議院には値を出していない。議席の割合は、その議会・議院に在職した議員（途中で交代した議員を含む）に占める、民主党または共和党の議員の割合で数えた。大差の採決が 30 件に満たない議会・議院にも値が無い（大差の採決で 20 票以上を投じた議員が 30 人に満たない場合も値を出さない決まりだが、これだけに当たる議会・議院は無い）。値が無いのは、148 の議会・議院のうち 14。値があるのは、大差の採決で 20 票以上を投じた議員だけである。\n\nこの方法には、穏健な議員の位置を偏らせ、党の影響を過大に見積もるという批判がある（McCarty, Poole, and Rosenthal 2001）。\n\n向きは、同じ議会・議院の基本の 1 次元 IRT との相関が正になるように決めた。この相関は、値のある 134 の議会・議院の中央値で 0.96。0.8 に満たない議会・議院が 10 あり（下院の第 66・69・72・77・81・83・84・86 議会、上院の第 65・84 議会）、第 72 議会の下院では 0.04、第 65 議会の上院では 0.36 である。相関の低い議会では、大差の採決が、その議会の主な対立とは別の軸に並んでいて、この位置は基本の推定とは違うものを測っている（相関は「議会・議院ごとの系列」で見られる）。値の水準は議会のあいだで比べられない。",
+        "en": "Lopsided votes are defined as in the original article: roll calls with more than 65% or fewer than 35% yeas (70% and 30% where one party holds more than 62% of the seats). Of these, the site uses only roll calls on which the losing side had at least 2.5% of the yeas and nays, the same condition as for the baseline estimate. The original article estimates a linear model with several factors; here we use the same one-dimensional IRT model as the baseline, so these are not the original authors' estimates.\n\nFollowing the original, no value is given where one party holds more than 68% of the seats. Seat shares are the share of Democrats, or of Republicans, among all members who served in the chamber during the Congress, including members who replaced others. Nor is a value given where there are fewer than 30 lopsided roll calls (the same applies where fewer than 30 members cast at least 20 votes on lopsided roll calls, but no chamber and Congress is excluded on that ground alone). 14 of the 148 chamber-Congresses have no value. Only members who cast at least 20 votes on lopsided roll calls have a value.\n\nThe method has been criticized for biasing the positions of moderates and overstating party influence (McCarty, Poole, and Rosenthal 2001).\n\nThe sign is chosen so that the correlation with the baseline 1-D IRT of the same chamber and Congress is positive. Across the 134 chamber-Congresses with a value, the median of this correlation is 0.96. It is below 0.8 in 10 of them (the 66th, 69th, 72nd, 77th, 81st, 83rd, 84th and 86th Houses and the 65th and 84th Senates); it is 0.04 in the 72nd House and 0.36 in the 65th Senate. Where the correlation is low, the lopsided votes line up on an axis other than the main line of conflict in that Congress, and this position measures something different from the baseline estimate (the correlation is shown under \"Chamber-level series\"). Levels cannot be compared across Congresses."
+      },
+      "columns": [
+        "sg"
+      ],
+      "kind": "position",
+      "time_comparable": "none",
+      "between_party": true,
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "pirt",
+      "group": "control",
+      "label": {
+        "ja": "採決ごとの党の項を入れた IRT（党内の位置）",
+        "en": "IRT with a party term for each vote (within-party position)"
+      },
+      "desc": {
+        "ja": "投票の式に、採決ごとの「党の項」を加えた 1 次元の IRT。同じ位置にいても、党が違えば賛成のしやすさが採決ごとに違ってよい、とする。党の違いはこの項が引き受けるので、推定される位置は、党の内側での相対的な位置になる。",
+        "en": "A one-dimensional IRT model with a party term added to each roll call's equation: two members at the same position may differ in their probability of voting yea, vote by vote, if they belong to different parties. Because that term absorbs the difference between the parties, the estimated position is a position relative to one's own party."
+      },
+      "notes": {
+        "ja": "民主党と共和党の議員だけで推定する。採決と議員の絞り込み（少数の側が 2.5% 以上、20 票以上）も、この 2 党の議員だけで数え直している。どちらかの党が 10 人に満たない議会・議院には値を出さない決まりだが、該当は無い。両党の位置の平均の差は党の項と区別できない（識別されない）ので、各党の平均を 0 にそろえて表示している。単位は、党内の標準偏差（両党をまとめて計算）が 1 になるように決めた。\n\n党ごとに別の切断点を置くモデルは McCarty, Poole, and Rosenthal (2001) も検討しており、ここでのモデルは、それをプロビット IRT の形で書いたものに当たる（切断点は党ごとに違い、傾きは共通）。党の項は、党の働きかけだけでなく、1 次元の位置では表せない党派的な対立もすべて吸収する。\n\n党の内側の対立の軸は、党のあいだの対立の軸と同じとは限らない。同じ議会・議院の基本の 1 次元 IRT との相関を党ごとに求めると、148 の議会・議院のうち 123 では両党とも 0.3 を超え、党内の位置は、それぞれの党の中での左右の並びを表している。12 では、相関の符号が両党で逆で、どちらも絶対値が 0.3 以上ある（下院の第 73 議会と第 113〜119 議会、上院の第 50・57・64・116 議会）。そこでは、位置の軸は、両党の端にいる議員と中央寄りの議員を分けている。下院では、第 113 議会（2013 年〜）から後のすべての議会がこれに当たる。残りの 13 は、どちらとも言えない。投票そのものを数えても、同じ違いが見える。両党とも内側が割れた採決のうち、両党の端の議員が同じ側に立った採決（賛否と基本の位置の関係が、両党で逆向きの採決）の割合は、左右の並びを表している議会・議院を合わせると 3.4%（12,013 件のうち）、端と中央を分けている議会・議院を合わせると 74.7%（182 件のうち）である（賛否と位置の関係が弱い採決は除いて数えた）。党ごとの相関は「議会・議院ごとの系列」で見られる。\n\n向きは、この党ごとの相関で決めた。相関の符号が両党で逆の議会・議院では、値が大きいほど、どちらの党でも端の側（共和党では保守の側、民主党ではリベラルの側）になるようにした。それ以外では、絶対値の大きい方の相関が正になるようにした（両党とも正なら、値が大きいほど保守の側）。したがって、民主党の議員では、値の符号の意味が、この 2 種類の議会・議院のあいだで逆になる。1 人の議員を時系列で追うときは注意してほしい。\n\n値が極端に大きい議員がいる。絶対値が 4 を超えるのは延べ 80 人で、そのうち 39 人は、党の結束スコアがその党で下から 3 番目以内である。最大は第 118 議会の下院の 1 人で、−14.8。こうした値は、その議員が軸の端にいることを示すが、どれだけ外にいるかの大きさは、投票だけでは決まりにくい（「限界と注意」を参照）。図の軸の範囲は、こうした値に引きずられないように決めている。値の水準は議会のあいだで比べられない。",
+        "en": "Estimated on Democrats and Republicans only. The filters on roll calls and members (a losing side of at least 2.5%, at least 20 votes) are recomputed among the members of these two parties. No value would be given where either party has fewer than 10 members, but no chamber and Congress falls under that rule. The difference between the two parties' mean positions cannot be told apart from the party terms (it is not identified), so each party's mean is set to 0. The unit is chosen so that the pooled within-party standard deviation is 1.\n\nA model with separate cutpoints for each party was also examined by McCarty, Poole, and Rosenthal (2001); the model here amounts to writing that idea as a probit IRT model (the cutpoint differs by party, the slope is shared). The party term absorbs not only party pressure but any partisan division that a single dimension of position cannot express.\n\nThe axis of conflict inside the parties need not be the axis of conflict between them. Computing the correlation with the baseline 1-D IRT of the same chamber and Congress separately for each party, both correlations exceed 0.3 in 123 of the 148 chamber-Congresses; there the within-party position is the left-right ordering inside each party. In 12 the two correlations have opposite signs and both are at least 0.3 in absolute value (the 73rd and the 113th through 119th Houses, and the 50th, 57th, 64th and 116th Senates); there the axis separates members at the two ends of the chamber from those nearer the middle. In the House, every Congress since the 113th (2013–) is of this kind. The remaining 13 are neither. Counting votes directly shows the same difference: among roll calls that split both parties internally, the share on which the two ends of the chamber voted together (the relation between the vote and the baseline position runs in opposite directions in the two parties) is 3.4% (of 12,013 such roll calls) in the left-right chamber-Congresses taken together and 74.7% (of 182) in those where the axis separates the ends from the middle (roll calls on which the vote is only weakly related to position are left out of the count). The correlations by party are shown under \"Chamber-level series\".\n\nThe sign is set from these within-party correlations. Where they have opposite signs, larger values mean the outer side in both parties (the conservative side among Republicans, the liberal side among Democrats). Otherwise the sign makes the correlation that is larger in absolute value positive (when both are positive, larger values mean the conservative side). For Democrats the meaning of the sign therefore differs between the two kinds of chamber-Congress, which matters when one member is followed over time.\n\nA few members have extreme values. The absolute value exceeds 4 in 80 member-Congresses, and in 39 of them the member's party unity score is among the three lowest in the party. The largest is one member of the 118th House, at −14.8. Such a value shows that the member lies at one end of the axis, but how far out is poorly determined by the votes alone (see \"Limits and cautions\"). The axis ranges of the plots are set so that such values do not stretch them. Levels cannot be compared across Congresses."
+      },
+      "columns": [
+        "pirt"
+      ],
+      "kind": "position",
+      "time_comparable": "none",
+      "between_party": false,
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "hier",
+      "group": "control",
+      "label": {
+        "ja": "階層 IRT（事前平均に党・地域・在職期数）",
+        "en": "Hierarchical IRT (party, region and seniority in the prior mean)"
+      },
+      "desc": {
+        "ja": "議員の位置の事前分布の平均を、党・南部かどうか・在職期数の関数にした 1 次元の IRT。位置そのものは投票から推定し、共変量は、投票だけでは位置が定まりにくい議員をどこへ寄せるかを決める。",
+        "en": "A one-dimensional IRT model in which the mean of the prior for each member's position is a function of party, the South, and seniority. The position itself is estimated from the votes; the covariates decide where a member is pulled when the votes alone leave the position uncertain."
+      },
+      "notes": {
+        "ja": "共変量は、共和党、民主・共和以外（第三党と無所属）、南部の民主党、南部の共和党（南部は旧連合の 11 州）、その院でそれまでに在職した議会の数。民主・共和以外の項は該当する議員が 3 人以上、南部の 2 つの項はそれぞれ 5 人以上いる議会・議院でだけ入れている。民主・共和以外の議員が 1〜2 人の議会・議院では、その議員の事前平均を、ほかの議員の事前平均の平均に置いた。階層化は、推定値から党の影響を取り除くものではない。投票が十分にある議員では、基本の 1 次元 IRT とほぼ同じ値になる（両者の相関は、148 の議会・議院のうち 143 で 0.98 以上。最小は第 70 議会の下院の 0.94）。共変量の係数は、時系列の「議会・議院ごとの系列」で見られる。値の水準は議会のあいだで比べられない。共変量の選び方は暫定である。",
+        "en": "The covariates are Republican, neither major party (third parties and independents), Southern Democrat, Southern Republican (the South is the eleven former Confederate states), and the number of earlier Congresses served in the chamber. The term for members of neither major party is included only where at least three members fall under it, and each of the two Southern terms only where at least five do. Where only one or two members belong to neither major party, their prior mean is set to the average prior mean of the other members. The hierarchy does not remove party influence from the estimates: for members with plenty of votes the values are almost the same as the baseline 1-D IRT (the correlation between the two is at least 0.98 in 143 of the 148 chamber-Congresses; the lowest is 0.94, in the 70th House). The covariate coefficients can be seen under \"Chamber-level series\" in the time-series view. Levels cannot be compared across Congresses. The choice of covariates is provisional."
+      },
+      "columns": [
+        "hier"
+      ],
+      "kind": "position",
+      "time_comparable": "none",
+      "between_party": true,
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "hier_resid",
+      "group": "control",
+      "label": {
+        "ja": "階層 IRT の、共変量からのずれ",
+        "en": "Hierarchical IRT: deviation from the covariate prediction"
+      },
+      "desc": {
+        "ja": "階層 IRT で推定した位置から、党・地域・在職期数で予測される位置を引いたもの。同じ党・同じ地域・同じ在職期数の議員の平均と比べて、どちら寄りかを表す。",
+        "en": "The position estimated by the hierarchical IRT model minus the position predicted from party, region and seniority. It shows on which side a member stands relative to the average member of the same party, region and seniority."
+      },
+      "notes": {
+        "ja": "党の平均の差は引かれているので、党のあいだの差には意味が無い。単位は階層 IRT と同じである（階層 IRT の位置の、その議会・議院の全議員での標準偏差が 1）。ずれそのものの標準偏差は 1 より小さく、議会・議院によって 0.18〜0.81 である。民主・共和以外の議員が 1〜2 人の議会・議院では、その議員のずれは、位置そのものとほぼ同じ値になる（事前平均を、ほかの議員の平均に置いているため）。",
+        "en": "The difference between the party means has been subtracted, so differences between the parties carry no meaning. The unit is that of the hierarchical IRT, in which the standard deviation of the positions across all members of the chamber and Congress is 1. The deviations themselves have a standard deviation below 1, from 0.18 to 0.81 depending on the chamber and Congress. Where only one or two members belong to neither major party, their deviation is almost the same as their position, because their prior mean is set to the average of the other members."
+      },
+      "columns": [
+        "hier_resid"
+      ],
+      "kind": "position",
+      "time_comparable": "none",
+      "between_party": false,
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "br_aj",
+      "group": "bridge",
+      "label": {
+        "ja": "同一法案でつないだ IRT（Asmussen and Jo の方式）",
+        "en": "IRT bridged on identical bills (Asmussen and Jo method)"
+      },
+      "desc": {
+        "ja": "第 101〜117 議会の上下両院の議員を、1 つの尺度に置いた 1 次元の IRT。別の院や別の議会に同じ形で出された法案への投票と共同提案をつなぎ目にし、議員の位置が議会のあいだで動かないという仮定を置かない。Asmussen and Jo (2016) の方式を、このサイトの推定の決まりで当てはめたもの。",
+        "en": "A one-dimensional IRT model that places the members of both chambers of the 101st–117th Congresses on a single scale. Votes and cosponsorship decisions on bills introduced in identical form in the other chamber or in another Congress serve as the bridges, so nothing is assumed about members keeping their positions from one Congress to the next. It applies the method of Asmussen and Jo (2016) under the estimation rules used throughout this site."
+      },
+      "notes": {
+        "ja": "下院では、多数党が替わった議会の前後で、値の水準が両党そろってずれる。続けて在職した議員の値の平均の変化は、共和党が多数になった 2 回（第 103 議会から第 104 議会、第 111 議会から第 112 議会）で −0.58・−0.59、民主党が多数になった 2 回（第 109 議会から第 110 議会、第 115 議会から第 116 議会）で +0.51・+0.56 だった（単位は推定に入った全議員の標準偏差で、正は共和党の側、負は民主党の側への動き）。多数党が替わらなかった 10 回では、平均の変化は、10 回をならすと −0.02、最も大きい回でも絶対値で 0.16 である。上院でも、多数党が替わった 5 回（第 107 議会は、2001 年 6 月からの民主党の多数で数えた）は、すべて下院と同じ向きに動いたが、大きさは 0.14〜0.42 で、下院より小さい。共同提案を賛成としてだけ入れることから来るずれと考えられる（「議会をまたいで比べる：つなぎ目」を参照）。下院の値の水準を、多数党が違う議会のあいだで比べるときは注意してほしい。両党の動きの違いは、最も大きい回でも 0.08 なので、同じ議会の中の党の差は、このずれの影響をほとんど受けない。\n\n議会と院をまたぐ比較の根拠は、同じ形で出された法案は、いつ、どちらの院で採決されても同じ意味を持ち、その共同提案は賛成と同じ向きの意思表示である、という仮定にある。行は、議員 × 議会（同じ議員でも議会ごとに別の行）と、議会ごとの大統領。列は、各議会・院の採決（基本の推定と同じ絞り込み）で、両院が同じ法案の両院協議会の報告を採決したときは、2 つの採決を 1 つの列にまとめている。ほかの院や議会に出された同じ形の法案の提案者と共同提案者は、その法案の採決の列に賛成として入る（共同提案しなかった議員は欠測のまま）。作り方の詳細は「議会をまたいで比べる：つなぎ目」にある。\n\n推定に入るのは、議員の行がのべ 9,241、大統領の行が 17、列が 25,869（うち両院でまとめたもの 208）、記録が 7,926,512（うち共同提案 137,232）である。\n\n原論文（第 101〜112 議会）とは、次の点が違う。大統領の立場は Voteview の記録による（原論文は Congressional Quarterly）。議会をまたぐ同じ法案は、提出時の正式の題名が完全に一致するものとした（原論文は法案の記述の一致を見て、食い違いがあれば本文を照合している）。採決と議員の絞り込み（少数の側が 2.5% 以上、20 票以上）と推定の計算（事後モード）は、このサイトのほかの推定と同じで、原論文はマルコフ連鎖モンテカルロ法で事後分布を求めている。したがって、値は原論文の推定値そのものではない。\n\n値は、推定に入った全議員の行（第 101〜117 議会）で平均 0・標準偏差 1 にそろえ、共和党の平均が民主党の平均より大きい向きにした。位置の事前分布は、ほかの推定と同じ平均 0・分散 1 で、党によって変えていない。両端の第 101・117 議会は片側にしかつなぎ目が無く、事前分布の影響を受けやすいので、原論文にならって値を表示していない。推定の設計と値は暫定である。",
+        "en": "In the House, the level of the scores shifts, for both parties together, at the Congresses where majority control changed. The mean change in the scores of members who served in both Congresses was −0.58 and −0.59 at the two changes to a Republican majority (103rd to 104th and 111th to 112th Congress), and +0.51 and +0.56 at the two changes to a Democratic majority (109th to 110th and 115th to 116th), in standard deviations of all members in the estimate (positive is toward the Republican side). In the 10 transitions without a change of control, the mean changes average −0.02 over the 10, and the largest of them is 0.16 in size. In the Senate, too, all 5 changes of control (counting the 107th Congress as Democratic, from June 2001) moved the scores in the same direction as in the House, but by smaller amounts (0.14 to 0.42). The shift presumably comes from entering cosponsorships as yeas only (see \"Comparing across Congresses: bridges\"). Take care when comparing House levels between Congresses with different majorities. The moves of the two parties differ by 0.08 at the largest, so the gap between the parties within a Congress is hardly affected by the shift.\n\nComparison across Congresses and chambers rests on the assumption that a bill introduced in identical form means the same thing whenever and in whichever chamber it is voted on, and that cosponsoring it expresses the same side as voting yea. The rows are member-Congresses (the same member has a separate row in each Congress) and the president of each Congress. The columns are the roll calls of each chamber and Congress (with the same filters as the baseline estimate); where both chambers voted on the conference report on the same bill, the two roll calls form one column. The sponsor and cosponsors of a bill introduced in identical form in the other chamber or in another Congress enter the column of the vote on that bill as yeas (members who did not cosponsor are left missing). Details are under \"Comparing across Congresses: bridges\".\n\nThe estimate has 9,241 member rows, 17 president rows, 25,869 columns (208 of them pooled across the chambers) and 7,926,512 records (137,232 of them cosponsorships).\n\nIt differs from the original (101st–112th Congresses) in these respects. Presidential positions come from Voteview's records (the original used Congressional Quarterly). Bills in different Congresses are treated as identical when their official titles as introduced match exactly (the original compared bill descriptions and checked the texts where they differed slightly). The filters on roll calls and members (a losing side of at least 2.5%, at least 20 votes) and the computation (posterior mode) are those of the other estimates on this site; the original simulated the posterior by Markov chain Monte Carlo. The values are therefore not the original authors' estimates.\n\nScores have mean 0 and standard deviation 1 over all member rows in the estimate (101st–117th Congresses), oriented so that the Republican mean exceeds the Democratic mean. The prior for a position is the same as in the other estimates (mean 0, variance 1) and does not depend on party. The first and last Congresses (101st and 117th) have bridges on one side only and are more sensitive to the prior, so, as in the original, their values are not shown. The design and the values are provisional."
+      },
+      "columns": [
+        "br_aj"
+      ],
+      "kind": "position",
+      "time_comparable": "bills",
+      "between_party": true,
+      "status": "provisional",
+      "coverage": [
+        102,
+        116
+      ]
+    }
+  ],
+  "chamber_series": [
+    {
+      "id": "pu_vote_share",
+      "label": {
+        "ja": "党の結束が問われた採決の割合",
+        "en": "Share of party unity votes"
+      },
+      "desc": {
+        "ja": "その議会・議院の全採決のうち、民主党の多数派と共和党の多数派が反対の側に立った採決の割合。",
+        "en": "Share of all roll calls in the chamber and Congress on which a majority of Democrats opposed a majority of Republicans."
+      },
+      "unit": "percent",
+      "status": "final",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "sg_party_sig_1d",
+      "label": {
+        "ja": "接戦の採決で党の係数が有意な割合（位置は 1 次元）",
+        "en": "Close votes with a significant party coefficient (1-D position)"
+      },
+      "desc": {
+        "ja": "大差の採決だけで推定した 1 次元の位置を統制したうえで、接戦の採決（大差の採決に当たらない採決）の賛否を党（民主党かどうか）に回帰し、党の係数が 5% 水準で有意だった採決の割合。Snyder and Groseclose (2000) の第 2 段階にならう。回帰は最小二乗法（線形確率モデル）で、位置の推定値がある民主党と共和党の議員だけを使う。そうした議員の賛否が 20 に満たない採決は数えない。党と位置の相関の絶対値が 0.95 を超える議会・議院では、2 つを分けられないので値を出さない決まりだが、いまのところ該当は無い。",
+        "en": "Share of close roll calls (those that are not lopsided) on which the party coefficient (a Democrat dummy) is significant at the 5% level in a regression of the vote on party and on the one-dimensional position estimated from lopsided votes. Follows the second stage of Snyder and Groseclose (2000). The regression is ordinary least squares (a linear probability model) on the Democrats and Republicans who have an estimated position; roll calls with fewer than 20 yeas and nays from such members are not counted. No value would be given where the absolute correlation between party and position exceeds 0.95, because the two could not be separated, but no chamber and Congress falls under that rule at present."
+      },
+      "unit": "percent",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "sg_party_sig_2d",
+      "label": {
+        "ja": "接戦の採決で党の係数が有意な割合（位置は 2 次元）",
+        "en": "Close votes with a significant party coefficient (2-D position)"
+      },
+      "desc": {
+        "ja": "上と同じ割合を、大差の採決だけで推定した 2 次元の位置を統制して計算したもの。",
+        "en": "The same share, controlling for a two-dimensional position estimated from lopsided votes."
+      },
+      "unit": "percent",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "sg_cor_irt1",
+      "label": {
+        "ja": "大差の採決だけの位置と、基本の 1 次元 IRT の相関",
+        "en": "Correlation of the lopsided-vote position with the baseline 1-D IRT"
+      },
+      "desc": {
+        "ja": "大差の採決だけで推定した位置と、同じ議会・議院の基本の 1 次元 IRT の相関係数。低い議会では、大差の採決が、主な対立とは別の軸に並んでいる。",
+        "en": "Correlation coefficient between the position estimated from lopsided votes and the baseline 1-D IRT of the same chamber and Congress. Where it is low, the lopsided votes line up on an axis other than the main line of conflict."
+      },
+      "unit": "correlation",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "irt1_cor_nom",
+      "label": {
+        "ja": "基本の 1 次元 IRT と DW-NOMINATE 第 1 次元の相関",
+        "en": "Correlation of the baseline 1-D IRT with DW-NOMINATE dimension 1"
+      },
+      "desc": {
+        "ja": "その議会・議院の議員について計算した、2 つの尺度の相関係数。",
+        "en": "Correlation coefficient between the two measures across the members of the chamber and Congress."
+      },
+      "unit": "correlation",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "irt1_pcp",
+      "label": {
+        "ja": "1 次元 IRT が正しく分類した票の割合",
+        "en": "Votes correctly classified by the 1-D IRT"
+      },
+      "desc": {
+        "ja": "推定に使った賛否のうち、基本の 1 次元 IRT が賛否を正しく当てた割合。",
+        "en": "Share of the yeas and nays used in estimation that the baseline 1-D IRT model classifies correctly."
+      },
+      "unit": "percent",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "irt2_pcp",
+      "label": {
+        "ja": "2 次元 IRT が正しく分類した票の割合",
+        "en": "Votes correctly classified by the 2-D IRT"
+      },
+      "desc": {
+        "ja": "同じ割合を 2 次元 IRT で計算したもの。1 次元との差が、2 つめの次元を足すことで説明できるようになる票の割合に当たる。",
+        "en": "The same share for the 2-D IRT model. The difference from the 1-D share is the share of votes that a second dimension adds to what is explained."
+      },
+      "unit": "percent",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "pirt_gain",
+      "label": {
+        "ja": "党の項を入れると正しく分類できる票が増える幅",
+        "en": "Gain in correct classification from adding the party terms"
+      },
+      "desc": {
+        "ja": "民主党と共和党の議員について、採決ごとの党の項を入れた IRT と入れない IRT の、正しく分類した票の割合の差（百分率ポイント）。",
+        "en": "For Democrats and Republicans: the difference, in percentage points, between the share of votes correctly classified by the IRT model with a party term for each vote and by the model without it."
+      },
+      "unit": "points",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "pirt_cor_irt1_D",
+      "label": {
+        "ja": "党の項を入れた IRT の位置と、基本の 1 次元 IRT の相関（民主党の中）",
+        "en": "Correlation of the party-term IRT position with the baseline 1-D IRT (among Democrats)"
+      },
+      "desc": {
+        "ja": "民主党の議員のあいだで計算した、採決ごとの党の項を入れた IRT の位置と、基本の 1 次元 IRT の位置の相関係数。共和党の系列と符号が同じ議会では、党の項を入れた IRT の軸は、どちらの党の中でも左右の並びと同じ向きにある。符号が逆の議会では、その軸は、両党の端にいる議員と中央寄りの議員を分けている。0 に近い議会では、この党の中の並びは、基本の推定の並びと関係が薄い。",
+        "en": "Correlation coefficient, computed among Democrats, between the position from the IRT with a party term for each vote and the baseline 1-D IRT. Where it has the same sign as the series for Republicans, the axis of the party-term IRT runs left to right inside both parties. Where the signs are opposite, the axis separates members at the two ends of the chamber from those nearer the middle. Where it is near 0, the ordering inside this party has little to do with the baseline ordering."
+      },
+      "unit": "correlation",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "pirt_cor_irt1_R",
+      "label": {
+        "ja": "党の項を入れた IRT の位置と、基本の 1 次元 IRT の相関（共和党の中）",
+        "en": "Correlation of the party-term IRT position with the baseline 1-D IRT (among Republicans)"
+      },
+      "desc": {
+        "ja": "共和党の議員のあいだで計算した、採決ごとの党の項を入れた IRT の位置と、基本の 1 次元 IRT の位置の相関係数。民主党の系列と符号が同じ議会では、党の項を入れた IRT の軸は、どちらの党の中でも左右の並びと同じ向きにある。符号が逆の議会では、その軸は、両党の端にいる議員と中央寄りの議員を分けている。0 に近い議会では、この党の中の並びは、基本の推定の並びと関係が薄い。",
+        "en": "Correlation coefficient, computed among Republicans, between the position from the IRT with a party term for each vote and the baseline 1-D IRT. Where it has the same sign as the series for Democrats, the axis of the party-term IRT runs left to right inside both parties. Where the signs are opposite, the axis separates members at the two ends of the chamber from those nearer the middle. Where it is near 0, the ordering inside this party has little to do with the baseline ordering."
+      },
+      "unit": "correlation",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "hier_r2",
+      "label": {
+        "ja": "位置のばらつきのうち、党・地域・在職期数で説明できる割合",
+        "en": "Share of the variance in position explained by party, region and seniority"
+      },
+      "desc": {
+        "ja": "階層 IRT で、議員の位置の分散のうち共変量で説明される割合。",
+        "en": "In the hierarchical IRT model, the share of the variance of members' positions that the covariates explain."
+      },
+      "unit": "percent",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "hier_coef_rep",
+      "label": {
+        "ja": "階層 IRT の係数：共和党（南部以外の民主党との差）",
+        "en": "Hierarchical IRT coefficient: Republican (vs. non-Southern Democrats)"
+      },
+      "desc": {
+        "ja": "位置の事前平均の式での、共和党の係数。在職期数が同じなら、南部以外の共和党議員と南部以外の民主党議員の位置の平均がどれだけ違うかに当たる。単位は、その議会・議院の全議員の標準偏差。南部の項を入れていない議会・議院では、その党については全議員との比較になる。",
+        "en": "The Republican coefficient in the equation for the prior mean of the position: the difference in mean position between non-Southern Republicans and non-Southern Democrats of equal seniority, in units of the standard deviation across all members of the chamber and Congress. Where a Southern term is not included, the comparison for that party is with all of its members."
+      },
+      "unit": "sd",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "hier_coef_south_dem",
+      "label": {
+        "ja": "階層 IRT の係数：南部の民主党（南部以外の民主党との差）",
+        "en": "Hierarchical IRT coefficient: Southern Democrat (vs. other Democrats)"
+      },
+      "desc": {
+        "ja": "同じ式での、南部の民主党の係数。在職期数が同じなら、南部（旧連合の 11 州）の民主党議員と、それ以外の民主党議員の位置の平均がどれだけ違うかに当たる。単位は上と同じ。南部の民主党議員が 5 人に満たない議会・議院（上院の第 109 議会と第 114〜119 議会）には値が無い。",
+        "en": "The Southern Democrat coefficient in the same equation: the difference in mean position between Democrats from the South (the eleven former Confederate states) and other Democrats of equal seniority, in the same unit. No value where there are fewer than five Southern Democrats (the Senate of the 109th and the 114th–119th Congresses)."
+      },
+      "unit": "sd",
+      "status": "provisional",
+      "coverage": [
+        46,
+        119
+      ]
+    },
+    {
+      "id": "hier_coef_south_rep",
+      "label": {
+        "ja": "階層 IRT の係数：南部の共和党（南部以外の共和党との差）",
+        "en": "Hierarchical IRT coefficient: Southern Republican (vs. other Republicans)"
+      },
+      "desc": {
+        "ja": "同じ式での、南部の共和党の係数。在職期数が同じなら、南部の共和党議員と、それ以外の共和党議員の位置の平均がどれだけ違うかに当たる。単位は上と同じ。南部の共和党議員が 5 人に満たない議会・議院には値が無い。",
+        "en": "The Southern Republican coefficient in the same equation: the difference in mean position between Republicans from the South and other Republicans of equal seniority, in the same unit. No value where there are fewer than five Southern Republicans."
+      },
+      "unit": "sd",
+      "status": "provisional",
+      "coverage": [
+        47,
+        119
+      ]
+    },
+    {
+      "id": "aj_link_cols",
+      "label": {
+        "ja": "ほかの議会・院とつながる採決の数",
+        "en": "Roll calls tied to another chamber or Congress"
+      },
+      "desc": {
+        "ja": "同一法案でつないだ IRT で、その議会・院の採決の列のうち、ほかの議会・院の記録（同じ形の法案の共同提案、または両院でまとめた採決での相手の院の票）も入っている列の数。少ない議会・院は、ほかとのつながりが弱く、値の水準を比べる根拠も弱い。",
+        "en": "In \"IRT bridged on identical bills\": the number of roll-call columns of the chamber and Congress that also hold records from another chamber or Congress (cosponsorships of an identical bill, or the other chamber's votes in a pooled column). Where it is small, the chamber and Congress is only weakly tied to the others, and so is the basis for comparing levels."
+      },
+      "unit": "count",
+      "status": "provisional",
+      "coverage": [
+        101,
+        117
+      ]
+    },
+    {
+      "id": "aj_cosp_in",
+      "label": {
+        "ja": "ほかの議会・院から入った共同提案の記録",
+        "en": "Cosponsorship records entered from other chambers and Congresses"
+      },
+      "desc": {
+        "ja": "同じ推定で、その議会・院の採決の列に、ほかの議会・院に出された同じ形の法案の提案者・共同提案者として入った記録の数（のべ）。",
+        "en": "In the same estimate: the number of records entered into the roll-call columns of the chamber and Congress as sponsorships or cosponsorships of an identical bill introduced in another chamber or Congress."
+      },
+      "unit": "count",
+      "status": "provisional",
+      "coverage": [
+        101,
+        117
+      ]
+    },
+    {
+      "id": "aj_bridge_votes",
+      "label": {
+        "ja": "両院でまとめた採決の数",
+        "en": "Roll calls pooled across the chambers"
+      },
+      "desc": {
+        "ja": "同じ議会の上下両院が、同じ法案の両院協議会の報告（または拒否権の乗り越え）を採決し、1 つの列にまとめたものの数（Asmussen and Jo の bridge votes）。上下両院で同じ値になる。",
+        "en": "The number of columns in which the two chambers' votes on the conference report on the same bill (or on overriding a veto) are pooled (the bridge votes of Asmussen and Jo). The value is the same for both chambers."
+      },
+      "unit": "count",
+      "status": "provisional",
+      "coverage": [
+        101,
+        117
+      ]
+    }
+  ]
+}
