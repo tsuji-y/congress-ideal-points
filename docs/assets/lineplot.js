@@ -1,6 +1,6 @@
 // Reusable time-series panel (x = Congress). Used by the time-series and member tabs.
 import { h, s, makePlot, drawAxes, domainOf, linePath, bandPath, showTip, hideTip, markerPath, legend } from './dom.js';
-import { congressTicks, fmtNum, layoutLabels } from './util.js';
+import { congressTicks, fmtNum, layoutLabels, isolatedIdx } from './util.js';
 import { t } from './i18n.js';
 import { congLabel } from './ui.js';
 
@@ -55,6 +55,13 @@ export function linePanel(o) {
       let d = '';
       sr.pts.forEach((p, i) => { if (Number.isFinite(p.y) && (p.x - c0) % sr.markEvery === 0) d += markerPath(sr.shape || 'circle', x(p.x), y(p.y), 4); });
       root.appendChild(s('path', { d, fill: sr.color, stroke: '#fff', 'stroke-width': 1.5 }));
+    }
+    // a value whose neighbouring Congresses have none draws nothing as a line: give it a marker (unless markEvery already did)
+    const iso = isolatedIdx(sr.pts).filter((i) => !(sr.markEvery && (sr.pts[i].x - c0) % sr.markEvery === 0));
+    if (iso.length) {
+      let d = '';
+      for (const i of iso) d += markerPath(sr.shape || 'circle', x(sr.pts[i].x), y(sr.pts[i].y), 3.5);
+      root.appendChild(s('path', { class: 'iso', d, fill: sr.color, stroke: '#fff', 'stroke-width': 1.5 }));
     }
   }
   // right-end labels: spread vertically so they never overlap; leader line when moved more than 4px

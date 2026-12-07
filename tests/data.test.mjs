@@ -8,6 +8,7 @@ import { partyPoints, gapPoints, memberPoints } from '../docs/assets/timeseries.
 import { correlations } from '../docs/assets/compare.js';
 import { memberCSV } from '../docs/assets/member.js';
 import { noteLines } from '../docs/assets/ui.js';
+import { DICT } from '../docs/assets/i18n.js';
 import { t } from '../docs/assets/i18n.js';
 import { parseCSV } from '../docs/assets/util.js';
 
@@ -65,29 +66,49 @@ test('meta from the definitions: coverage, units, bridge', () => {
   const m = data.meta;
   assert.equal(m.mock, true);
   assert.equal(m.measures.length, 8);
-  assert.equal(m.chamber_series.length, 17);
+  assert.equal(m.chamber_series.length, 19);
+  // the common scale (decision D17): members linked and the fit of the link, for every Congress
+  for (const [id, unit] of [['cs_link_irt1', 'count'], ['cs_r2_irt1', 'percent']]) {
+    const s = m.chamber_series.find((x) => x.id === id);
+    assert.ok(s && s.unit === unit);
+    assert.deepEqual(s.coverage, [46, 119]);
+  }
   assert.deepEqual(data.measureById.get('br_aj').coverage, [102, 116]);
   assert.ok(!data.measureById.has('nom') && !data.measureById.has('np'));
-  assert.ok(m.measures.every((x) => x.status === 'mock') && m.chamber_series.every((x) => x.status === 'mock'));
+  assert.ok(m.measures.every((x) => !('status' in x)) && m.chamber_series.every((x) => !('status' in x)));
   for (const id of ['aj_link_cols', 'aj_cosp_in', 'aj_bridge_votes']) assert.deepEqual(m.chamber_series.find((x) => x.id === id).coverage, [101, 117]);
-  assert.equal(data.measureById.get('irt1').status, 'mock');
+  assert.ok(!('status' in data.measureById.get('irt1')));
   assert.ok(m.chamber_series.some((s) => s.unit === 'points') && m.chamber_series.some((s) => s.unit === 'sd'));
 });
 
 test('noteLines: between_party note depends on kind', () => {
-  const pos = { time_comparable: 'none', between_party: false, kind: 'position', status: 'final' };
-  const pct = { time_comparable: 'definition', between_party: false, kind: 'percent', status: 'final' };
+  const pos = { time_comparable: 'none', between_party: false, kind: 'position' };
+  const pct = { time_comparable: 'definition', between_party: false, kind: 'percent' };
   assert.ok(noteLines(pos, 'ja').some((l) => l.includes('党内の位置だけを表す')));
   assert.ok(!noteLines(pct, 'ja').some((l) => l.includes('党内の位置だけを表す')));
   assert.ok(noteLines(pct, 'ja').some((l) => l.includes('0〜100 の割合で、位置ではない')));
   assert.ok(noteLines(pct, 'en').some((l) => l.includes('a percentage from 0 to 100, not a position')));
-  assert.ok(noteLines({ time_comparable: 'none', between_party: true, kind: 'position', status: 'final' }, 'en').length === 1);
+  assert.ok(noteLines({ time_comparable: 'none', between_party: true, kind: 'position' }, 'en').length === 1);
   // where the gap between the parties is meaningless, the sentence on its unit is left out
   for (const lang of ['ja', 'en']) {
     const within = noteLines(pos, lang);
     assert.equal(within[0], t('note.tc.none_within', lang));
     assert.ok(!within.includes(t('note.tc.none', lang)));
     assert.equal(noteLines({ ...pos, between_party: true }, lang)[0], t('note.tc.none', lang));
+  }
+});
+
+test('schema 2: no status key anywhere in meta, and no provisional/mock notes', () => {
+  assert.equal(data.meta.schema_version, 2);
+  assert.ok(!JSON.stringify(data.meta).includes('"status"'));
+  const removed = ['note.provisional', 'note.mock'];
+  assert.ok(removed.every((k) => !(k in DICT.ja) && !(k in DICT.en)));
+  const texts = ['暫定', 'モック（作り物）', 'provisional', 'mock (synthetic)'];
+  for (const lang of ['ja', 'en']) {
+    for (const m of [...data.meta.measures, { time_comparable: 'none', between_party: false, kind: 'position', status: 'provisional' }, { time_comparable: 'bills', between_party: true, kind: 'position', status: 'mock' }]) {
+      const all = noteLines(m, lang).join('\n');
+      for (const x of texts) assert.ok(!all.includes(x), x);
+    }
   }
 });
 

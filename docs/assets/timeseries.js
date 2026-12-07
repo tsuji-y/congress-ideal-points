@@ -7,7 +7,7 @@ import { MAX_OVERLAY, effectivePeriod } from './state.js';
 import { fmtNum } from './util.js';
 import {
   field, selectEl, measureSelect, dimSelect, radioGroup, checkbox, memberSearch, memberChips, notesBox,
-  measureLabel, chamberName, partyLabel, statusSuffix,
+  measureLabel, chamberName, partyLabel,
 } from './ui.js';
 import { linePanel } from './lineplot.js';
 
@@ -121,7 +121,7 @@ export function renderTimeseries(root, ctx) {
     for (const mm of meta.measures) {
       if (!mm.between_party || mm.id === S.tm) continue;
       box.appendChild(checkbox({
-        id: 'ts-o-' + mm.id, checked: sel.has(mm.id), disabled: !sel.has(mm.id) && full, label: L(mm.label, lang) + statusSuffix(mm.status, lang),
+        id: 'ts-o-' + mm.id, checked: sel.has(mm.id), disabled: !sel.has(mm.id) && full, label: L(mm.label, lang),
         onChange: (v) => set({ tms: v ? [...S.tms, mm.id] : S.tms.filter((x) => x !== mm.id) }),
       }));
     }
@@ -146,7 +146,7 @@ export function renderTimeseries(root, ctx) {
     box.querySelector('summary').addEventListener('click', () => { ctx.session.seriesOpen = !box.open; });
     for (const sr of meta.chamber_series) {
       box.appendChild(checkbox({
-        id: 'ts-c-' + sr.id, checked: S.tcs.includes(sr.id), label: L(sr.label, lang) + statusSuffix(sr.status, lang),
+        id: 'ts-c-' + sr.id, checked: S.tcs.includes(sr.id), label: L(sr.label, lang),
         onChange: (v) => set({ tcs: v ? [...S.tcs, sr.id] : S.tcs.filter((x) => x !== sr.id) }),
       }));
     }
@@ -277,7 +277,7 @@ export function renderTimeseries(root, ctx) {
       const cell = h('div', { class: 'cell' });
       g2.appendChild(cell);
       linePanel({
-        container: cell, data, lang, xDomain, series, title: L(sr.label, lang) + statusSuffix(sr.status, lang), subtitle: L(sr.desc, lang),
+        container: cell, data, lang, xDomain, series, title: L(sr.label, lang), subtitle: L(sr.desc, lang),
         yTitle: sr.unit === 'percent' ? '%' : t('unit.' + sr.unit, lang), clamp: sr.unit === 'percent' ? [0, 100] : undefined, includeZero: zeroU, zeroLine: zeroU,
         legendItems: series.map((x) => ({ label: x.label, color: x.color, dash: x.dash, shape: x.shape })), width: cell.clientWidth,
       });

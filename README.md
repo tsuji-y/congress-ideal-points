@@ -22,18 +22,21 @@
 | 尺度 | 範囲 |
 |---|---|
 | 党の結束スコア | 第 46〜119 議会 |
-| 基本の 1 次元 IRT（議会ごと） | 第 46〜119 議会 |
-| 2 次元 IRT（議会ごと） | 第 46〜119 議会 |
+| 基本の 1 次元 IRT | 第 46〜119 議会 |
+| 2 次元 IRT | 第 46〜119 議会 |
 | 大差の採決だけで推定した位置 | 第 46〜119 議会 |
 | 採決ごとの党の項を入れた IRT（党内の位置） | 第 46〜119 議会 |
 | 階層 IRT（事前平均に党・地域・在職期数）と、その共変量からのずれ | 第 46〜119 議会 |
 | 同一法案でつないだ IRT（Asmussen and Jo の方式） | 第 102〜116 議会 |
 
-- 党の結束スコアのほかは、暫定の推定値です。値や定義が変わることがあります。
-- 議会ごとに推定した尺度は、目盛りを議会・議院ごとに決めているので（多くは、その議会・議院の中で平均 0・標準偏差 1）、議会をまたいで水準を比べることはできません。
-  議会と上下院をまたいで同じ尺度に置くことをねらったのは、同一法案でつないだ推定だけです。
+- 基本の 1 次元 IRT、大差の採決だけで推定した位置、階層 IRT（と、その共変量からのずれ）は、議会と上下院をまたぐ共通の尺度に置いています。
+  議会・議院ごとに推定したあとで、複数の議会や両院に在職した議員をつなぎ目にしてそろえたもので（Groseclose, Levitt, and Snyder 1999 の方式）、
+  議員の位置は在職中（院を移っても）変わらない、という仮定に頼ります。
+  大差の採決だけで推定した位置は、共通の尺度にそろえられない 2 つの議会・議院（第 72・77 議会の下院）には値を出していません。
+  同一法案でつないだ推定は、法案をつなぎ目にして、議会と上下院をまたいで 1 つのモデルで推定したものです。
   ただし下院では、多数党が替わった議会の前後で、この推定の値の水準が両党そろってずれます（大きさは「方法」のタブと尺度の注記にあります）。
   多数党が違う議会のあいだで下院の水準を比べるときは、注意してください。
+- 2 次元 IRT と党の項を入れた IRT は、議会・議院ごとに標準化したままで、水準を議会のあいだで比べることはできません。
 - 定義と注意は、サイトの「方法」のタブと、各尺度の注記にあります。
 - Voteview が配っている DW-NOMINATE などのスコアは、このサイトには含めていません。[Voteview](https://voteview.com/data) から入手できます。
 
@@ -57,8 +60,10 @@
 >
 > Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2026. Voteview: Congressional Roll-Call Votes Database. https://voteview.com/
 
-同一法案でつないだ推定の方法は、次の論文によります。
+議員でつないだ共通の尺度の方法と、同一法案でつないだ推定の方法は、それぞれ次の論文によります。
 
+> Groseclose, Tim, Steven D. Levitt, and James M. Snyder. 1999. "Comparing Interest Group Scores across Time and Chambers: Adjusted ADA Scores for the U.S. Congress." American Political Science Review 93 (1): 33–50. https://doi.org/10.2307/2585759
+>
 > Asmussen, Nicole, and Jinhee Jo. 2016. "Anchors Away: A New Approach for Estimating Ideal Points Comparable across Time and Chambers." Political Analysis 24 (2): 172–188. https://doi.org/10.1093/pan/mpw003
 
 値は版によって変わることがあります。使うときは、参照した日付と、`docs/data/meta.json` の `generated_at`（生成日時）を控えてください。
@@ -93,19 +98,23 @@ Site: https://tsuji-y.github.io/congress-ideal-points/
 | Measure | Coverage |
 |---|---|
 | Party unity score | Congresses 46–119 |
-| Baseline 1-D IRT (Congress by Congress) | Congresses 46–119 |
-| 2-D IRT (Congress by Congress) | Congresses 46–119 |
+| Baseline 1-D IRT | Congresses 46–119 |
+| 2-D IRT | Congresses 46–119 |
 | Position from lopsided votes only | Congresses 46–119 |
 | IRT with a party term for each vote (within-party position) | Congresses 46–119 |
 | Hierarchical IRT (party, region and seniority in the prior mean) and its deviation from the covariate prediction | Congresses 46–119 |
 | IRT bridged on identical bills (Asmussen and Jo method) | Congresses 102–116 |
 
-- All measures except the party unity score are provisional estimates; values or definitions may change.
-- Measures estimated Congress by Congress have their scale set within each Congress and chamber (for most, mean 0 and
-  standard deviation 1), so their levels cannot be compared across Congresses. Only the estimate bridged on identical bills aims to put
-  both chambers and different Congresses on one scale. In the House, however, the level of that estimate shifts for both parties
-  together at the Congresses where majority control changed (the sizes are given in the Methods tab and in the note on the measure);
-  take care when comparing House levels between Congresses with different majorities.
+- The baseline 1-D IRT, the position from lopsided votes and the hierarchical IRT (with its deviation from the covariate
+  prediction) are on scales common to all Congresses and both chambers. They are estimated for each chamber and Congress and
+  then aligned through members who served in more than one Congress or in both chambers (the method of Groseclose, Levitt, and
+  Snyder 1999); this rests on the assumption that a member's position does not change over the career, including a move to the
+  other chamber. The position from lopsided votes has no value in two chamber-Congresses that cannot be put on the common scale
+  (the 72nd and 77th Houses). The estimate bridged on identical
+  bills is estimated in one model across Congresses and both chambers, with bills as the bridge. In the House, however, the level
+  of that estimate shifts for both parties together at the Congresses where majority control changed (the sizes are given in the
+  Methods tab and in the note on the measure); take care when comparing House levels between Congresses with different majorities.
+- The 2-D IRT and the IRT with a party term remain standardized within each chamber and Congress, so their levels cannot be compared across Congresses.
 - Definitions and cautions are in the Methods tab of the site and in the notes on each measure.
 - Voteview's own scores (DW-NOMINATE and others) are not included; they are available from [Voteview](https://voteview.com/data).
 
@@ -130,8 +139,10 @@ When you use the values, please cite this site and Voteview, the source of the u
 >
 > Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2026. Voteview: Congressional Roll-Call Votes Database. https://voteview.com/
 
-The method of the estimate bridged on identical bills is that of:
+The method of the common scale linked through members and that of the estimate bridged on identical bills are those of:
 
+> Groseclose, Tim, Steven D. Levitt, and James M. Snyder. 1999. "Comparing Interest Group Scores across Time and Chambers: Adjusted ADA Scores for the U.S. Congress." American Political Science Review 93 (1): 33–50. https://doi.org/10.2307/2585759
+>
 > Asmussen, Nicole, and Jinhee Jo. 2016. "Anchors Away: A New Approach for Estimating Ideal Points Comparable across Time and Chambers." Political Analysis 24 (2): 172–188. https://doi.org/10.1093/pan/mpw003
 
 Values may change between versions; note the date you accessed them and the `generated_at` time in `docs/data/meta.json`.

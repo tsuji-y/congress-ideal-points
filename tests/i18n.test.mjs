@@ -25,7 +25,6 @@ test('every t(...) key used in the code exists (static keys and known dynamic pr
   // dynamic families
   const fam = {
     'note.tc.': ['none', 'members', 'bills', 'definition'],
-    'status.': ['final', 'provisional', 'mock'],
     'unit.': ['correlation', 'count', 'index', 'points', 'sd'],
     'tab.': ['ts', 'dist', 'cmp', 'mem', 'about'],
     'chamber.': ['H', 'S', 'B'],

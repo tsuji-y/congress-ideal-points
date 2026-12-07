@@ -3,7 +3,23 @@ import assert from 'node:assert/strict';
 import {
   parseCSV, toCSV, parseNum, partyKey, quantile, median, mean, sd, summary, pearson, niceTicks, tickDecimals,
   linearScale, histogram, congressTicks, layoutLabels, parseHash, buildHash, congressStartYear, padDomain, robustRange, snapCongress, splitParas,
+  isolatedIdx,
 } from '../docs/assets/util.js';
+import { bandPath } from '../docs/assets/dom.js';
+
+test('isolatedIdx: a value between gaps, or at an end next to a gap', () => {
+  const P = (ys) => ys.map((y, i) => ({ x: 70 + i, y }));
+  assert.deepEqual(isolatedIdx(P([1, NaN, 2, NaN, 3, 4])), [0, 2]);
+  assert.deepEqual(isolatedIdx(P([NaN, 1, 2, NaN, NaN, 5])), [5]);
+  assert.deepEqual(isolatedIdx(P([7])), [0]);
+  assert.deepEqual(isolatedIdx(P([])), []);
+  assert.deepEqual(isolatedIdx([{ x: 1, lo: 0 }, { x: 2, lo: NaN }], 'lo'), [0]);
+});
+test('bandPath: a single Congress between gaps is a bar 6 px wide; longer runs are polygons', () => {
+  const x = (v) => v * 10; const y = (v) => 100 - v * 10;
+  const pts = [{ x: 1, lo: 0, hi: 1 }, { x: 2, lo: NaN, hi: NaN }, { x: 3, lo: 0, hi: 2 }, { x: 4, lo: 1, hi: 3 }];
+  assert.equal(bandPath(pts, x, y), 'M7.0,90.0L13.0,90.0L13.0,100.0L7.0,100.0Z' + 'M30.0,80.0L40.0,70.0L40.0,90.0L30.0,100.0Z');
+});
 
 test('parseCSV: plain, quoted commas, escaped quotes, CRLF, empty fields', () => {
   const t = 'a,b,c\r\n1,"SANDERS, Bernard",\n2,"say ""hi""",x\n';

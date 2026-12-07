@@ -6,7 +6,7 @@ House/Senate rows). The Voteview scores themselves (DW-NOMINATE, Nokken-Poole) a
 output: the script reads nominate_dim1/2 only to make plausible fake values.
 
 Everything else is SYNTHETIC (see the FAKE MEASURE RECIPES below). The output is only for
-developing the front end; meta.json says "mock": true and every measure and series has status "mock".
+developing the front end; meta.json says "mock": true (schema_version 2; measures and series carry no status key).
 
 The measures, chamber-level series, groups, sources and methods text come from the definitions passed with
 --meta / --methods (default: measures_meta.json and methods_src.json of the estimation pipeline, which sits next to
@@ -254,17 +254,17 @@ def build_meta(meta_path, rows, fake, cs):
         if not cs_:
             raise SystemExit("no values for measure %s (unknown columns %s?)" % (m["id"], m["columns"]))
         m["coverage"] = [min(cs_), max(cs_)]
-        m["status"] = "mock"
+        m.pop("status", None)
         measures.append(m)
     series = []
     for sr in src["chamber_series"]:
         sr = dict(sr)
         cgs = [o["congress"] for o in cs if o.get(sr["id"]) is not None]
         sr["coverage"] = [min(cgs), max(cgs)]
-        sr["status"] = "mock"
+        sr.pop("status", None)
         series.append(sr)
     return {
-        "schema_version": 1, "mock": True, "generated_at": "2026-12-06T00:00:00Z",
+        "schema_version": 2, "mock": True, "generated_at": "2026-12-06T00:00:00Z",
         "congress_min": CMIN, "congress_max": CMAX,
         "congresses": [{"congress": c, "start_year": 1789 + 2 * (c - 1), "end_year": 1791 + 2 * (c - 1)} for c in range(CMIN, CMAX + 1)],
         "parties": src["parties"], "sources": src["sources"], "groups": src["groups"],

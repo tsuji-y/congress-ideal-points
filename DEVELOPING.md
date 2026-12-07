@@ -56,7 +56,7 @@ estimation pipeline, which is not part of this repository; `tests/fixtures/data/
 `HSall_members.csv` is Voteview's member file (https://voteview.com/data).
 
 The mock takes only the member list (icpsr, name, party, state, district) from Voteview HSall_members.csv; every measure and
-chamber-level series is synthetic with status "mock" and `"mock": true` in meta.json (a banner is shown). Voteview's own scores
+chamber-level series is synthetic, and meta.json says `"mock": true` (a banner is shown). Voteview's own scores
 (DW-NOMINATE, Nokken-Poole: `nom_*`, `np_*`) are never written, and `validate_data.mjs` fails if such a column or a `nom`/`np`
 measure appears. `br_aj` is mock for Congresses 102-116 only (the 101st and 117th are edge Congresses and show no value).
 Coverage is computed from the values.
@@ -70,9 +70,13 @@ Coverage is computed from the values.
 
 ## Data contract (`docs/data/`)
 
-* `meta.json`: schema_version, `mock` (true shows a banner), congress range, parties, sources, measure groups,
+* `meta.json`: `schema_version` (2; version 1, up to December 2026, also had a `status` field on every measure and series,
+  and its position measures other than `br_aj` were standardized within each chamber and Congress), `mock` (true shows a banner),
+  congress range, parties, sources, measure groups,
   `measures[]` (id, group, label/desc/notes in ja+en, `columns` (1 or 2), `kind` position|percent,
-  `time_comparable` none|members|bills|definition, `between_party`, `status` final|provisional|mock, `coverage`),
+  `time_comparable` none (standardized within each chamber and Congress) | members (put on one scale across Congresses and
+  both chambers through members who served in more than one of them) | bills (bridged on identical bills) | definition
+  (same definition in every Congress), `between_party`, `coverage`),
   and `chamber_series[]` (columns of `chamber_congress.csv`; `unit` is percent, correlation, points (percentage points, 1 decimal), sd (SD units, 2 decimals), count or index; points and sd get a zero reference line).
 * `scores_H.csv`, `scores_S.csv`: `congress,icpsr,party_code,state,district` followed by every column named in `meta.measures[].columns`; empty = missing.
 * `members.csv`: `icpsr,name,bioguide,born,died` (name quoted, "LASTNAME, First").

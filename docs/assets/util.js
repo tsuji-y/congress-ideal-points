@@ -242,6 +242,15 @@ export function histogram(values, x0, x1, nbins) {
   return counts;
 }
 
+/** Indexes of the points with a finite value whose neighbours in the array (where they exist) have none.
+ *  A line through such a point draws nothing (see linePath), so the chart marks it instead. */
+export function isolatedIdx(pts, key = 'y') {
+  const ok = pts.map((p) => p != null && Number.isFinite(p[key]));
+  const out = [];
+  ok.forEach((v, i) => { if (v && !(i > 0 && ok[i - 1]) && !(i < ok.length - 1 && ok[i + 1])) out.push(i); });
+  return out;
+}
+
 /** Move Congress c to the nearest Congress in [lo, hi]; unchanged when the range is empty (lo > hi) or invalid. */
 export function snapCongress(c, lo, hi) {
   if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo > hi) return c;

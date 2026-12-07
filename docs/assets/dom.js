@@ -195,7 +195,11 @@ export function bandPath(pts, x, y) {
   let d = '';
   let run = [];
   const flush = () => {
-    if (run.length > 0) {
+    if (run.length === 1) {
+      // a single Congress between gaps has no width: draw it as a narrow bar 6 px wide so its range stays visible
+      const p = run[0]; const cx = x(p.x); const yh = y(p.hi).toFixed(1); const yl = y(p.lo).toFixed(1);
+      d += `M${(cx - 3).toFixed(1)},${yh}L${(cx + 3).toFixed(1)},${yh}L${(cx + 3).toFixed(1)},${yl}L${(cx - 3).toFixed(1)},${yl}Z`;
+    } else if (run.length > 0) {
       d += 'M' + run.map((p) => x(p.x).toFixed(1) + ',' + y(p.hi).toFixed(1)).join('L') +
         'L' + run.slice().reverse().map((p) => x(p.x).toFixed(1) + ',' + y(p.lo).toFixed(1)).join('L') + 'Z';
     }

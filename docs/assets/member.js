@@ -3,7 +3,7 @@ import { h, legend, PARTY, PARTY_TEXT } from './dom.js';
 import { t } from './i18n.js';
 import { L, searchMembers, memberSummary, statsFor, memberName, placeLabel } from './data.js';
 import { toCSV, fmtNum } from './util.js';
-import { measureLabel, chamberName, partyLabel, statusSuffix } from './ui.js';
+import { measureLabel, chamberName, partyLabel } from './ui.js';
 import { linePanel } from './lineplot.js';
 
 const INK = '#1d2433';
@@ -120,7 +120,7 @@ export function renderMember(root, ctx) {
       }
       linePanel({
         container: cell, data, lang, xDomain: [c0, c1], series: [...medPts, ...series], width: cell.clientWidth, height: 190,
-        title: measureLabel(m, lang, m.columns.length > 1 ? di : undefined) + statusSuffix(m.status, lang), clamp: m.kind === 'percent' ? [0, 100] : undefined,
+        title: measureLabel(m, lang, m.columns.length > 1 ? di : undefined), clamp: m.kind === 'percent' ? [0, 100] : undefined,
         zeroLine: m.kind === 'position', table: false,
       });
     });

@@ -19,12 +19,6 @@ export function congLabel(data, c, lang) {
 export const chamberName = (ch, lang) => t(ch === 'H' ? 'chamber.H' : 'chamber.S', lang);
 export const partyLabel = (data, key, lang) => L((data.meta.parties.find((p) => p.key === key) || {}).label, lang) || key;
 
-export function statusSuffix(status, lang) {
-  if (status === 'provisional') return '（' + t('status.provisional', lang) + '）';
-  if (status === 'mock') return '（' + t('status.mock', lang) + '）';
-  return '';
-}
-
 export function measureLabel(m, lang, dim) {
   let s = L(m.label, lang);
   if (dim !== undefined && m.columns.length > 1) s += lang === 'ja' ? `（第${dim + 1}次元）` : ` (dim. ${dim + 1})`;
@@ -54,7 +48,7 @@ export function measureSelect({ id, data, lang, value, onChange, filter }) {
     if (!ms.length) continue;
     const og = h('optgroup', { label: L(g.label, lang) });
     for (const m of ms) {
-      const opt = h('option', { value: m.id }, L(m.label, lang) + statusSuffix(m.status, lang));
+      const opt = h('option', { value: m.id }, L(m.label, lang));
       if (m.id === value) opt.selected = true;
       og.appendChild(opt);
     }
@@ -64,7 +58,7 @@ export function measureSelect({ id, data, lang, value, onChange, filter }) {
   const known = new Set(data.meta.groups.map((g) => g.id));
   const rest = data.meta.measures.filter((m) => !known.has(m.group) && (!filter || filter(m)));
   for (const m of rest) {
-    const opt = h('option', { value: m.id }, L(m.label, lang) + statusSuffix(m.status, lang));
+    const opt = h('option', { value: m.id }, L(m.label, lang));
     if (m.id === value) opt.selected = true;
     sel.appendChild(opt);
   }
@@ -169,8 +163,6 @@ export function noteLines(m, lang) {
   if (m.time_comparable === 'none' && m.between_party === false) out.push(t('note.tc.none_within', lang));
   else out.push(t('note.tc.' + m.time_comparable, lang));
   if (m.between_party === false) out.push(t(m.kind === 'percent' ? 'note.bp_false_pct' : 'note.bp_false', lang));
-  if (m.status === 'provisional') out.push(t('note.provisional', lang));
-  if (m.status === 'mock') out.push(t('note.mock', lang));
   return out;
 }
 
@@ -179,17 +171,12 @@ export function noteParas(text, cls) {
   return splitParas(text).map((p) => h('p', cls ? { class: cls } : null, p));
 }
 
-export function statusChip(status, lang) {
-  if (status === 'final') return null;
-  return h('span', { class: 'chip-status status-' + status }, t('status.' + status, lang));
-}
-
 export function notesBox({ data, lang, measures }) {
   const box = h('aside', { class: 'readbox', 'aria-label': t('read.title', lang) });
   box.appendChild(h('h3', null, t('read.title', lang)));
   for (const m of measures) {
     const sec = h('section', { class: 'readsec' });
-    sec.appendChild(h('h4', null, L(m.label, lang), ' ', statusChip(m.status, lang)));
+    sec.appendChild(h('h4', null, L(m.label, lang)));
     const d = L(m.desc, lang);
     if (d) sec.appendChild(h('p', { class: 'desc' }, d));
     const ul = h('ul', { class: 'notes' });

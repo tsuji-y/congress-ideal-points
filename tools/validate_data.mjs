@@ -15,7 +15,7 @@ export function validate(dir) {
   let meta;
   try { meta = JSON.parse(read('meta.json')); } catch (e) { return { errors: ['meta.json: ' + e.message], warns, stats: {} }; }
 
-  if (meta.schema_version !== 1) err('schema_version must be 1');
+  if (meta.schema_version !== 2) err('schema_version must be 2');
   if (typeof meta.mock !== 'boolean') err('mock must be boolean');
   const cmin = meta.congress_min, cmax = meta.congress_max;
   if (!(Number.isInteger(cmin) && Number.isInteger(cmax) && cmin <= cmax)) err('congress_min/max invalid');
@@ -42,7 +42,7 @@ export function validate(dir) {
     if (!['position', 'percent'].includes(m.kind)) err(`measure ${m.id}: bad kind`);
     if (!['none', 'members', 'bills', 'definition'].includes(m.time_comparable)) err(`measure ${m.id}: bad time_comparable`);
     if (typeof m.between_party !== 'boolean') err(`measure ${m.id}: between_party must be boolean`);
-    if (!['final', 'provisional', 'mock'].includes(m.status)) err(`measure ${m.id}: bad status`);
+    if ('status' in m) err(`measure ${m.id}: the status key is not part of schema 2`);
     if (!Array.isArray(m.coverage) || m.coverage.length !== 2 || m.coverage[0] < cmin || m.coverage[1] > cmax) err(`measure ${m.id}: coverage outside congress range`);
     allCols.push(...(m.columns || []));
   }
@@ -110,6 +110,7 @@ export function validate(dir) {
   for (const c of ['congress', 'chamber', 'n_members', 'n_rollcalls']) if (!ch0.includes(c)) err('chamber_congress.csv: missing ' + c);
   for (const s of meta.chamber_series || []) {
     bi(s.label, 'series ' + s.id); bi(s.desc, 'series ' + s.id + '.desc');
+    if ('status' in s) err(`series ${s.id}: the status key is not part of schema 2`);
     if (!ch0.includes(s.id)) err('chamber_congress.csv: missing series column ' + s.id);
     if (!['percent', 'correlation', 'count', 'index', 'points', 'sd'].includes(s.unit)) warns.push(`series ${s.id}: unit "${s.unit}" is not known to the UI`);
     const k = ch0.indexOf(s.id);

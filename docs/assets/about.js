@@ -2,7 +2,7 @@
 import { h } from './dom.js';
 import { t } from './i18n.js';
 import { L, DATA_FILES } from './data.js';
-import { noteLines, noteParas, statusChip, statusSuffix } from './ui.js';
+import { noteLines, noteParas } from './ui.js';
 
 export function renderAbout(root, ctx) {
   const { data, lang } = ctx;
@@ -53,13 +53,12 @@ export function renderAbout(root, ctx) {
     cards.appendChild(h('h3', { class: 'group-h' }, L(g.label, lang)));
     for (const m of ms) {
       const card = h('article', { class: 'card', id: 'measure-' + m.id });
-      card.appendChild(h('h4', null, L(m.label, lang), ' ', statusChip(m.status, lang)));
+      card.appendChild(h('h4', null, L(m.label, lang)));
       card.appendChild(h('p', null, L(m.desc, lang)));
       const dl = h('dl', null,
         h('dt', null, t('coverage', lang)), h('dd', null, `${m.coverage[0]}–${m.coverage[1]}`),
         h('dt', null, t('columns', lang)), h('dd', null, m.columns.join(', ')),
-        h('dt', null, t('comparable', lang)), h('dd', null, noteLines(m, lang).join(' ')),
-        h('dt', null, t('status', lang)), h('dd', null, t('status.' + m.status, lang)));
+        h('dt', null, t('comparable', lang)), h('dd', null, noteLines(m, lang).join(' ')));
       card.appendChild(dl);
       for (const p of noteParas(L(m.notes, lang), 'cardnote')) card.appendChild(p);
       cards.appendChild(card);
@@ -69,7 +68,7 @@ export function renderAbout(root, ctx) {
     cards.appendChild(h('h3', { class: 'group-h' }, t('series.title', lang)));
     for (const sr of meta.chamber_series) {
       const card = h('article', { class: 'card', id: 'series-' + sr.id });
-      card.appendChild(h('h4', null, L(sr.label, lang), ' ', statusChip(sr.status, lang)));
+      card.appendChild(h('h4', null, L(sr.label, lang)));
       card.appendChild(h('p', null, L(sr.desc, lang)));
       card.appendChild(h('dl', null, h('dt', null, t('coverage', lang)), h('dd', null, `${sr.coverage[0]}–${sr.coverage[1]}`), h('dt', null, t('columns', lang)), h('dd', null, sr.id)));
       cards.appendChild(card);
@@ -86,5 +85,3 @@ export function renderAbout(root, ctx) {
   wrap.appendChild(h('p', { class: 'hint' }, t('about.generated', lang, { d: meta.generated_at }) + (meta.mock ? ' ' + t('banner.short', lang) : '')));
   wrap.appendChild(h('ul', { class: 'files' }, DATA_FILES.map((f) => h('li', null, h('a', { href: 'data/' + f, download: f }, f)))));
 }
-
-export { statusSuffix };

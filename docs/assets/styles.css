@@ -149,9 +149,6 @@ svg.plot { display: block; width: 100%; height: auto; overflow: visible; }
 .readbox .cov { color: var(--muted); font-size: 12.5px; }
 .readbox details p { color: var(--ink2); }
 .readsec + .readsec { border-top: 1px solid var(--line2); margin-top: 8px; }
-.chip-status { white-space: nowrap; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 10px; vertical-align: middle; }
-.chip-status.status-mock { background: #fff1c2; color: #4d3a00; border: 1px solid #c79a1a; }
-.chip-status.status-provisional { background: #ece8f7; color: #44357a; border: 1px solid #a99bd6; }
 
 /* tables */
 .table-scroll { overflow-x: auto; max-width: 100%; }
