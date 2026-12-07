@@ -66,7 +66,11 @@ test('meta from the definitions: coverage, units, bridge', () => {
   const m = data.meta;
   assert.equal(m.mock, true);
   assert.equal(m.measures.length, 8);
-  assert.equal(m.chamber_series.length, 19);
+  assert.equal(m.chamber_series.length, 20);
+  // the share of procedural votes (part F, decisions D21-D25): right after pu_vote_share, from the first classified Congress
+  const ps = m.chamber_series[1];
+  assert.ok(m.chamber_series[0].id === 'pu_vote_share' && ps.id === 'proc_share' && ps.unit === 'percent');
+  assert.deepEqual(ps.coverage, [83, 119]);
   // the common scale (decision D17): members linked and the fit of the link, for every Congress
   for (const [id, unit] of [['cs_link_irt1', 'count'], ['cs_r2_irt1', 'percent']]) {
     const s = m.chamber_series.find((x) => x.id === id);

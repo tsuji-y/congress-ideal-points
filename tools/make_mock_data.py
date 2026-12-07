@@ -66,7 +66,8 @@ CMIN, CMAX = 46, 119
 #   aj_link_cols  = round(120 + 6*(c-101) + N(0, 8)) per congress x chamber      count, Congress 101-117 only
 #   aj_cosp_in    = round(900 + 150*(c-101) + N(0, 80))                         count, Congress 101-117 only
 #   aj_bridge_votes = round(60 + 4*(c-101) + N(0, 6)), one value per Congress (same in both chambers)   count, 101-117 only
-#   any other series id: random walk around 50 (percent) or 0 (others)
+#   any other series id: random walk around 50 (percent) or 0 (others); proc_share (share of procedural votes) is then
+#         emptied outside House 83-119 and Senate 91-119, where the real roll calls are not classified
 # VARIANT RECIPE ("noproc": the version without procedural votes; the id is never "np", which is Voteview's Nokken-Poole)
 #   congresses: House 83-119, Senate 91-119 (like the real classification, which starts where PIPC does)
 #   rows: those rows of the default files in the variant's Congresses, with 3% dropped at random (members under 20 votes);
@@ -74,8 +75,10 @@ CMIN, CMAX = 46, 119
 #         default value stays empty; sg is empty for the whole House of the 100th and the whole Senate of the 110th
 #         ("classified, but no value for the measure")
 #   chamber_congress: one row per variant (chamber, Congress); n_members counts the kept rows; n_rollcalls = 80% of the
-#         default; each series = default value + small noise, empty stays empty; the aj_* series are not in the variant
-#   meta.json: measures / chamber_series with the Congresses that really have a finite value
+#         default; each series = default value + small noise, empty stays empty; the aj_* series are not in the variant;
+#         proc_share is an empty column (as in the real export)
+#   meta.json: measures / chamber_series with the Congresses that really have a finite value (series without any value,
+#         such as proc_share, are left out)
 # ---------------------------------------------------------------------------------------------
 
 VARIANT_ID = "noproc"
@@ -253,6 +256,10 @@ def chamber_series(rows, fake, rng, series_ids):
                     k = (sid, ch)
                     walk[k] = walk.get(k, 50.0) + rng.gauss(0, 1.5)
                     o[sid] = walk[k]
+            # the share of procedural votes exists only where the roll calls are classified (PIPC: House 83-, Senate 91-),
+            # as in the real export; the draw above is kept so that the other mock values do not change
+            if "proc_share" in o and c not in VARIANT_CONGRESSES[ch]:
+                o["proc_share"] = None
             out.append(o)
     return out
 
@@ -304,6 +311,8 @@ def make_variant(rows, fake, cs, cols, src_meta):
                 else:
                     v = v + 0.05 * z[x["id"]]
             w[x["id"]] = v
+        if "proc_share" in w:
+            w["proc_share"] = None  # the real variant export leaves this column empty (its values are those of the default)
         vcs.append(w)
 
     def with_value(pairs):
@@ -318,7 +327,9 @@ def make_variant(rows, fake, cs, cols, src_meta):
     for m in src_meta["measures"]:
         pairs = [(rows[i]["ch"], rows[i]["congress"]) for i in keep if any(vfake[c][i] is not None for c in m["columns"])]
         measures.append({"id": m["id"], "columns": m["columns"], "congresses": with_value(pairs)})
-    vseries = [{"id": x["id"], "congresses": with_value((w["chamber"], w["congress"]) for w in vcs if w[x["id"]] is not None)} for x in series]
+    # as in the real variant export: only the series with at least one value are listed
+    vseries = [{"id": x["id"], "congresses": with_value((w["chamber"], w["congress"]) for w in vcs if w[x["id"]] is not None)}
+               for x in series if any(w[x["id"]] is not None for w in vcs)]
     vmeta = {
         "schema_version": 2, "mock": True, "generated_at": "2026-12-06T00:00:00Z", "variant": VARIANT_ID,
         "congress_min": CMIN, "congress_max": CMAX, "congresses": top, "measures": measures, "chamber_series": vseries,

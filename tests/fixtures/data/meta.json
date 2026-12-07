@@ -429,6 +429,24 @@
    },
    "url": "https://unitedstates.github.io/congress-legislators/",
    "retrieved": "2026-12-05"
+  },
+  {
+   "id": "pipc_house",
+   "label": {
+    "ja": "PIPC の点呼投票データ・下院（採決の型のコード。手続き採決を除いた版と、手続き採決の割合に使う）",
+    "en": "PIPC roll-call data, House (vote-type codes; used for the version without procedural votes and the share of procedural votes)"
+   },
+   "url": "https://ou.edu/carlalbertcenter/research/pipc-votes/",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "pipc_senate",
+   "label": {
+    "ja": "PIPC の点呼投票データ・上院（採決の型のコード。手続き採決を除いた版と、手続き採決の割合に使う）",
+    "en": "PIPC roll-call data, Senate (vote-type codes; used for the version without procedural votes and the share of procedural votes)"
+   },
+   "url": "https://ou.edu/carlalbertcenter/research/pipc-votes/",
+   "retrieved": "2026-12-05"
   }
  ],
  "groups": [
@@ -693,6 +711,22 @@
    "unit": "percent",
    "coverage": [
     46,
+    119
+   ]
+  },
+  {
+   "id": "proc_share",
+   "label": {
+    "ja": "手続き採決の割合",
+    "en": "Share of procedural votes"
+   },
+   "desc": {
+    "ja": "位置の推定に使う採決（少数の側が 2.5% 以上）のうち、手続き採決（PIPC の採決の型のコードが、Lynch and Madonna 2025 の付録 A の分類で「手続きと雑」に当たる採決）の割合。すべての採決を使った版の数で、手続き採決を除いた版では、この割合の採決を除いている。採決の分類があるのは、下院は第 83 議会から、上院は第 91 議会から（「方法とデータ」のタブの「手続き採決を除いた版」を参照）。",
+    "en": "The share of procedural votes (roll calls whose PIPC vote-type code falls in the procedural/miscellaneous class of Appendix A of Lynch and Madonna 2025) among the roll calls used to estimate positions (those on which the losing side had at least 2.5%). It is computed from the version with all roll calls; these are the roll calls removed in the version without procedural votes. Roll calls are classified from the 83rd Congress in the House and the 91st in the Senate (see \"The version without procedural votes\" in the Methods & data tab)."
+   },
+   "unit": "percent",
+   "coverage": [
+    83,
     119
    ]
   },
