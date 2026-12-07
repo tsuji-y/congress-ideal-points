@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchWithRetry, buildData, statsFor, searchMembers, rowsAt, colOf, memberSummary } from '../docs/assets/data.js';
+import { fetchWithRetry, buildData, statsFor, searchMembers, rowsAt, colOf, memberSummary, columnValues, fixedHistAxis, fixedScatterAxis, fixedHistMax } from '../docs/assets/data.js';
 import { partyPoints, gapPoints, memberPoints } from '../docs/assets/timeseries.js';
 import { correlations } from '../docs/assets/compare.js';
 import { memberCSV } from '../docs/assets/member.js';
 import { noteLines } from '../docs/assets/ui.js';
 import { DICT } from '../docs/assets/i18n.js';
 import { t } from '../docs/assets/i18n.js';
-import { parseCSV } from '../docs/assets/util.js';
+import { parseCSV, histogram, maxBinCount } from '../docs/assets/util.js';
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'data'); // fixtures only; never depends on docs/data
 const rd = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
@@ -178,4 +178,59 @@ test('fetchWithRetry: 4xx is not retried; json parsing; body read failure is ret
   let k = 0;
   const flaky = async () => ({ ok: true, status: 200, text: async () => { if (++k === 1) throw new TypeError('body reset'); return 'later'; } });
   assert.equal(await fetchWithRetry('x', { fetchFn: flaky, sleep: async () => {} }), 'later');
+});
+
+test('fixed axes: the same for every Congress, counts max equals the max over Congresses, percent clamped', () => {
+  const m = data.measureById.get('irt1') || data.measureById.get([...data.measureById.keys()][0]);
+  const col = m.columns[0];
+  const [x0, x1] = fixedHistAxis(data, m, col);
+  assert.deepEqual(fixedHistAxis(data, m, col), [x0, x1]);
+  assert.equal(fixedHistAxis(data, m, col), fixedHistAxis(data, m, col)); // cached
+  // all values in coverage, both chambers
+  const all = columnValues(data, m, col);
+  assert.ok(all.length > 0);
+  assert.ok(x0 < x1);
+  const sd = fixedScatterAxis(data, m, col);
+  assert.ok(sd[0] < sd[1]);
+  // (b) ymax = max over Congresses of per-party bin counts, computed independently
+  const nb = 32;
+  for (const ch of ['H', 'S']) {
+    const s = data.scores[ch];
+    let want = 0;
+    for (const [cg, idxs] of s.byCongress) {
+      if (cg < m.coverage[0] || cg > m.coverage[1]) continue;
+      const g = { D: [], R: [], O: [] };
+      for (const i of idxs) g[s.party[i]].push(s.cols[col][i]);
+      for (const p of ['D', 'R', 'O']) want = Math.max(want, ...histogram(g[p], x0, x1, nb));
+    }
+    assert.equal(fixedHistMax(data, m, ch, col, x0, x1, nb), want);
+    assert.ok(want > 0);
+  }
+});
+
+test('fixed axes: range does not depend on the Congress (two Congresses with different spread)', () => {
+  // synthetic data: Congress 1 narrow, Congress 2 wide; a percent measure with out-of-range padding
+  const mk = (vals, party) => ({ cols: { v: vals }, party, byCongress: new Map([[1, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]], [2, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]]]) });
+  const narrow = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+  const wide = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => x * 10);
+  const party = new Array(20).fill('D');
+  const d = { scores: { H: mk([...narrow, ...wide], party), S: mk([], []) } };
+  d.scores.S = { cols: { v: [] }, party: [], byCongress: new Map() };
+  const m = { id: 'x', kind: 'position', coverage: [1, 2], columns: ['v'] };
+  const ax = fixedHistAxis(d, m, 'v');
+  const both = columnValues(d, m, 'v');
+  assert.equal(both.length, 20);
+  assert.ok(ax[0] < 0 && ax[1] > 89);
+  // (b) the narrow Congress packs everything in few bins, the wide one spreads: ymax is the max of the two
+  const y = fixedHistMax(d, m, 'H', 'v', ax[0], ax[1], 4);
+  const c1 = maxBinCount([narrow], ax[0], ax[1], 4), c2 = maxBinCount([wide], ax[0], ax[1], 4);
+  assert.equal(y, Math.max(c1, c2));
+  assert.ok(c1 > c2);
+  // coverage limits which Congresses count
+  const m1 = { ...m, id: 'x1', coverage: [1, 1] };
+  assert.equal(columnValues(d, m1, 'v').length, 10);
+  // (c) percent is clamped to [0, 100]
+  const mp = { ...m, id: 'p', kind: 'percent' };
+  for (const a of [fixedHistAxis(d, mp, 'v'), fixedScatterAxis(d, mp, 'v')]) assert.ok(a[0] === 0 && a[1] <= 100 && a[1] > 89);
+  assert.ok(ax[0] < 0); // the same values on a non-percent measure are padded below 0
 });

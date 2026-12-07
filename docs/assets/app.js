@@ -1,7 +1,7 @@
 // Entry point: loads data, keeps UI state in the URL hash, renders the active tab.
-import { loadAll } from './data.js';
+import { loadAll, loadVariant, variantInfo, VARIANT_ID } from './data.js';
 import { t } from './i18n.js';
-import { defaultState, applyHash, toHash, normalizeState, TABS } from './state.js';
+import { defaultState, applyHash, toHash, normalizeState, patchState, TABS } from './state.js';
 import { h, clear, hideTip } from './dom.js';
 import { renderTimeseries } from './timeseries.js';
 import { renderDistribution } from './distribution.js';
@@ -9,6 +9,7 @@ import { renderCompare } from './compare.js';
 import { renderMember } from './member.js';
 import { renderAbout } from './about.js';
 import { L } from './data.js';
+import { procSelect } from './ui.js';
 
 const REPO_URL = 'https://github.com/tsuji-y/congress-ideal-points';
 
@@ -20,6 +21,8 @@ let data = null;
 let state = null;
 const session = { memq: '' };
 let lastWidth = 0;
+let renderSeq = 0; // a newer render supersedes one that is still waiting for the variant's data
+let notice = null; // warning shown above the view until the next change (the variant could not be loaded)
 
 async function main() {
   try {
@@ -37,7 +40,7 @@ async function main() {
     const v = $('view'); v.scrollIntoView(); v.focus({ preventScroll: true });
   });
   syncHash();
-  window.addEventListener('hashchange', () => { state = applyHash(state, location.hash, data.meta, navLang); syncHash(); render(); });
+  window.addEventListener('hashchange', () => { notice = null; state = applyHash(state, location.hash, data.meta, navLang); syncHash(); render(); });
   let timer = null;
   window.addEventListener('resize', () => {
     clearTimeout(timer);
@@ -54,7 +57,8 @@ function syncHash() {
 
 function set(patch) {
   const prevTab = state.tab;
-  state = normalizeState({ ...state, ...patch }, data.meta);
+  notice = null;
+  state = patchState(state, patch, data.meta);
   const hash = toHash(state, data.meta, navLang);
   if (state.tab !== prevTab) {
     if (location.hash === hash) render(); else location.hash = hash; // hashchange renders
@@ -78,6 +82,12 @@ function chrome() {
   lb.textContent = t('lang.toggle', lang);
   lb.setAttribute('aria-label', t('lang.label', lang));
   lb.setAttribute('lang', lang === 'ja' ? 'en' : 'ja');
+  const pc = clear($('proc-ctl'));
+  pc.hidden = !variantInfo(data.meta);
+  if (!pc.hidden) {
+    pc.appendChild(h('label', { for: 'proc-sel' }, t('proc.label', lang)));
+    pc.appendChild(procSelect({ id: 'proc-sel', lang, value: state.proc, onChange: (v) => set({ proc: v }) }));
+  }
   const banner = $('banner');
   banner.hidden = !data.meta.mock;
   banner.textContent = data.meta.mock ? t('banner.mock', lang) : '';
@@ -99,15 +109,36 @@ function chrome() {
     h('li', null, h('a', { href: REPO_URL, rel: 'noopener' }, t('footer.repo', lang)))));
 }
 
-function render() {
+// Does the page being drawn use the version without procedural votes (in the header or on a compare axis)?
+function needsVariant(st) {
+  return !!variantInfo(data.meta) && (st.proc === 'ex' || (st.tab === 'cmp' && (st.xp === 'ex' || st.yp === 'ex')));
+}
+
+async function render() {
+  const seq = ++renderSeq;
   hideTip();
   lastWidth = window.innerWidth;
   const active = document.activeElement;
   const focusId = active && active.id ? active.id : null;
   const selStart = active && 'selectionStart' in active ? active.selectionStart : null;
   const y = window.scrollY;
+  if (needsVariant(state) && !data.variants.has(VARIANT_ID)) {
+    chrome();
+    clear($('view')).appendChild(h('p', { id: 'loading', role: 'status' }, t('proc.loading', state.lang)));
+    try {
+      await loadVariant(data, 'data/');
+    } catch (e) {
+      if (seq !== renderSeq) return;
+      // fall back to the version with all roll calls, fix the URL, and say so above the view
+      state = normalizeState({ ...state, proc: 'in', xp: 'in', yp: 'in' }, data.meta);
+      history.replaceState(null, '', toHash(state, data.meta, navLang));
+      notice = String(e && e.message || e);
+    }
+    if (seq !== renderSeq) return;
+  }
   chrome();
   const view = clear($('view'));
+  if (notice !== null) view.appendChild(h('div', { class: 'warn', role: 'alert' }, h('strong', null, t('proc.error', state.lang)), ' ', h('code', null, notice)));
   const ctx = { data, S: state, lang: state.lang, set, openMember, session };
   try {
     RENDERERS[state.tab](view, ctx);

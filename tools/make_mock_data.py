@@ -16,6 +16,9 @@ Usage:  python3 tools/make_mock_data.py [--src HSall_members.csv] [--meta measur
                                          [--methods methods_src.json] [--out DIR]
 Default --out is tests/fixtures/data (NOT docs/data, so real data is never overwritten by accident).
 To refresh the published mock:  --out docs/data
+Also writes a MOCK of the variant "noproc" (procedural votes excluded) to <out>/noproc/ and adds the matching
+`variants` entry to meta.json (see the VARIANT RECIPE below). Its random draws come from a second seeded RNG, so the
+default files do not depend on it.
 Fixed seed: the output is reproducible.  Standard library only.
 """
 import argparse
@@ -64,7 +67,22 @@ CMIN, CMAX = 46, 119
 #   aj_cosp_in    = round(900 + 150*(c-101) + N(0, 80))                         count, Congress 101-117 only
 #   aj_bridge_votes = round(60 + 4*(c-101) + N(0, 6)), one value per Congress (same in both chambers)   count, 101-117 only
 #   any other series id: random walk around 50 (percent) or 0 (others)
+# VARIANT RECIPE ("noproc": the version without procedural votes; the id is never "np", which is Voteview's Nokken-Poole)
+#   congresses: House 83-119, Senate 91-119 (like the real classification, which starts where PIPC does)
+#   rows: those rows of the default files in the variant's Congresses, with 3% dropped at random (members under 20 votes);
+#         values = default value + noise (position measures N(0, 0.1); pu 1.5*N(0, 1) clipped to 0-100); an empty
+#         default value stays empty; sg is empty for the whole House of the 100th and the whole Senate of the 110th
+#         ("classified, but no value for the measure")
+#   chamber_congress: one row per variant (chamber, Congress); n_members counts the kept rows; n_rollcalls = 80% of the
+#         default; each series = default value + small noise, empty stays empty; the aj_* series are not in the variant
+#   meta.json: measures / chamber_series with the Congresses that really have a finite value
 # ---------------------------------------------------------------------------------------------
+
+VARIANT_ID = "noproc"
+VARIANT_CONGRESSES = {"H": range(83, 120), "S": range(91, 120)}
+VARIANT_SEED = SEED + 1
+VARIANT_DROP = 0.03
+VARIANT_EMPTY_SG = {("H", 100), ("S", 110)}
 
 
 def num(s):
@@ -239,6 +257,99 @@ def chamber_series(rows, fake, rng, series_ids):
     return out
 
 
+def make_variant(rows, fake, cs, cols, src_meta):
+    """Mock of the variant: kept row indexes, fake values by column, chamber rows and the variant meta.json."""
+    rng = random.Random(VARIANT_SEED)
+    keep, vfake = [], {c: {} for c in cols}
+    for i, r in enumerate(rows):
+        if r["congress"] not in VARIANT_CONGRESSES[r["ch"]]:
+            continue
+        drop = rng.random()
+        z = {c: rng.gauss(0, 1) for c in cols}  # always the same number of draws per row
+        if drop < VARIANT_DROP:
+            continue
+        keep.append(i)
+        for c in cols:
+            v = fake[c][i]
+            if v is not None and c == "pu":
+                v = max(0.0, min(100.0, v + 1.5 * z[c]))
+            elif v is not None:
+                v = v + 0.1 * z[c]
+            if c == "sg" and (r["ch"], r["congress"]) in VARIANT_EMPTY_SG:
+                v = None
+            vfake[c][i] = v
+    kept_by = defaultdict(int)
+    for i in keep:
+        kept_by[(rows[i]["congress"], rows[i]["ch"])] += 1
+    series = [x for x in src_meta["chamber_series"] if not x["id"].startswith("aj_")]
+    unit = {x["id"]: x.get("unit") for x in src_meta["chamber_series"]}
+    vcs = []
+    for o in cs:
+        if o["congress"] not in VARIANT_CONGRESSES[o["chamber"]]:
+            continue
+        z = {x["id"]: rng.gauss(0, 1) for x in series}
+        w = {"congress": o["congress"], "chamber": o["chamber"], "n_members": kept_by[(o["congress"], o["chamber"])],
+             "n_rollcalls": max(30, round(0.8 * o["n_rollcalls"]))}
+        for x in series:
+            v, u = o.get(x["id"]), unit[x["id"]]
+            if v is not None:
+                if u == "percent":
+                    v = max(0.0, min(100.0, v + 1.5 * z[x["id"]]))
+                elif u == "correlation":
+                    v = max(-1.0, min(1.0, v + 0.02 * z[x["id"]]))
+                elif u == "count":
+                    v = max(1, round(v * (1 + 0.03 * z[x["id"]])))
+                elif u == "points":
+                    v = max(0.0, v + 0.3 * z[x["id"]])
+                else:
+                    v = v + 0.05 * z[x["id"]]
+            w[x["id"]] = v
+        vcs.append(w)
+
+    def with_value(pairs):
+        """pairs: (chamber, congress) with a value -> {"H": [...], "S": [...]} sorted."""
+        out = {"H": set(), "S": set()}
+        for ch, c in pairs:
+            out[ch].add(c)
+        return {ch: sorted(out[ch]) for ch in ("H", "S")}
+
+    top = with_value((rows[i]["ch"], rows[i]["congress"]) for i in keep)
+    measures = []
+    for m in src_meta["measures"]:
+        pairs = [(rows[i]["ch"], rows[i]["congress"]) for i in keep if any(vfake[c][i] is not None for c in m["columns"])]
+        measures.append({"id": m["id"], "columns": m["columns"], "congresses": with_value(pairs)})
+    vseries = [{"id": x["id"], "congresses": with_value((w["chamber"], w["congress"]) for w in vcs if w[x["id"]] is not None)} for x in series]
+    vmeta = {
+        "schema_version": 2, "mock": True, "generated_at": "2026-12-06T00:00:00Z", "variant": VARIANT_ID,
+        "congress_min": CMIN, "congress_max": CMAX, "congresses": top, "measures": measures, "chamber_series": vseries,
+    }
+    return {"keep": keep, "fake": vfake, "cs": vcs, "meta": vmeta}
+
+
+def write_variant(out, rows, cols, sid, unit, v):
+    d = os.path.join(out, VARIANT_ID)
+    os.makedirs(d, exist_ok=True)
+    for ch in ("H", "S"):
+        with open(os.path.join(d, "scores_%s.csv" % ch), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["congress", "icpsr", "party_code", "state", "district"] + cols)
+            for i in v["keep"]:
+                r = rows[i]
+                if r["ch"] != ch:
+                    continue
+                w.writerow([r["congress"], r["icpsr"], r["party_code"], r["state"], r["district"]] +
+                           [fmt(v["fake"][c][i], 1 if c == "pu" else 4) for c in cols])
+    with open(os.path.join(d, "chamber_congress.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["congress", "chamber", "n_members", "n_rollcalls"] + sid)
+        for o in v["cs"]:
+            w.writerow([o["congress"], o["chamber"], o["n_members"], o["n_rollcalls"]] +
+                       [fmt(o.get(s_), 0 if unit[s_] == "count" else 3) for s_ in sid])
+    with open(os.path.join(d, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump(v["meta"], f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
 def build_meta(meta_path, rows, fake, cs):
     """Definitions from --meta + computed coverage; every measure and series is marked mock."""
     src = json.load(open(meta_path, encoding="utf-8"))
@@ -292,6 +403,8 @@ def main():
         raise SystemExit("no mock recipe for columns: %s" % missing)
     cs = chamber_series(rows, fake, rng, [x["id"] for x in src_meta["chamber_series"]])
     meta = build_meta(a.meta, rows, fake, cs)
+    variant = make_variant(rows, fake, cs, cols, src_meta)
+    meta["variants"] = [{"id": VARIANT_ID, "dir": VARIANT_ID + "/", "congresses": variant["meta"]["congresses"]}]
 
     for ch in ("H", "S"):
         with open(os.path.join(out, "scores_%s.csv" % ch), "w", newline="", encoding="utf-8") as f:
@@ -329,7 +442,8 @@ def main():
     with open(a.methods, encoding="utf-8") as f, open(os.path.join(out, "methods.json"), "w", encoding="utf-8") as g:
         json.dump(json.load(f), g, ensure_ascii=False, indent=1)
         g.write("\n")
-    print("rows:", len(rows), "members:", len(mem), "->", out)
+    write_variant(out, rows, cols, sid, unit, variant)
+    print("rows:", len(rows), "members:", len(mem), "variant rows:", len(variant["keep"]), "->", out)
 
 
 if __name__ == "__main__":

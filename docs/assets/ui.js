@@ -1,7 +1,7 @@
 // Shared UI pieces: form controls, congress picker, member search, "how to read" box.
 import { h } from './dom.js';
 import { t } from './i18n.js';
-import { L, colOf, searchMembers, PARTIES } from './data.js';
+import { L, colOf, searchMembers, variantInfo, measureCoverage, PARTIES } from './data.js';
 import { PARTY, PARTY_TEXT } from './dom.js';
 import { splitParas } from './util.js';
 
@@ -38,6 +38,29 @@ export function selectEl({ id, value, options, onChange }) {
     sel.appendChild(opt);
   }
   return sel;
+}
+
+/** Version picker (procedural votes included / excluded); onChange gets 'in' or 'ex'. */
+export function procSelect({ id, lang, value, onChange }) {
+  return selectEl({ id, value, onChange, options: [{ value: 'in', label: t('proc.in', lang) }, { value: 'ex', label: t('proc.ex', lang) }] });
+}
+
+/** First Congress with a classification of the variant, per chamber: {h, s}; null without variant data. */
+export function variantStarts(data) {
+  const info = variantInfo(data.meta);
+  if (!info || !info.congresses) return null;
+  const lo = (a) => (a && a.length ? Math.min(...a) : null);
+  return { h: lo(info.congresses.H), s: lo(info.congresses.S) };
+}
+
+/** Note shown under the figures of the version without procedural votes (<p>), from the data's variant meta. */
+export function procNote(data, lang) {
+  const st = variantStarts(data);
+  if (!st) return null;
+  const full = [st.h, st.s].every((c) => c === null || c <= data.meta.congress_min);
+  if (full) return h('p', { class: 'hint proc-note' }, t('proc.note.full', lang));
+  const f = (c) => (c === null ? '–' : lang === 'en' ? ordinal(c) : c);
+  return h('p', { class: 'hint proc-note' }, t('proc.note', lang, { h: f(st.h), s: f(st.s) }));
 }
 
 /** Measure picker with group headings (order = meta.groups). filter(m) -> bool */
@@ -171,7 +194,8 @@ export function noteParas(text, cls) {
   return splitParas(text).map((p) => h('p', cls ? { class: cls } : null, p));
 }
 
-export function notesBox({ data, lang, measures }) {
+/** vOf(m) -> versions to list the coverage for (default: [v]); a measure shown in both versions gets one line each. */
+export function notesBox({ data, lang, measures, v, vOf }) {
   const box = h('aside', { class: 'readbox', 'aria-label': t('read.title', lang) });
   box.appendChild(h('h3', null, t('read.title', lang)));
   for (const m of measures) {
@@ -184,7 +208,11 @@ export function notesBox({ data, lang, measures }) {
     sec.appendChild(ul);
     const nt = L(m.notes, lang);
     if (nt) sec.appendChild(h('details', null, h('summary', null, t('read.more', lang)), noteParas(nt)));
-    sec.appendChild(h('p', { class: 'cov' }, t('coverage', lang) + ': ' + m.coverage[0] + '–' + m.coverage[1]));
+    const vs = vOf ? vOf(m) : [v];
+    for (const ver of vs) {
+      const cov = measureCoverage(data, m, ver) || m.coverage; // the version shown (ver = 'ex': the variant's range)
+      sec.appendChild(h('p', { class: 'cov' }, t('coverage', lang) + (vs.length > 1 && ver === 'ex' ? t('proc.tag.ex', lang) : '') + ': ' + cov[0] + '–' + cov[1]));
+    }
     box.appendChild(sec);
   }
   return box;

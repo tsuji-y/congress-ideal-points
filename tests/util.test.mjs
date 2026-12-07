@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   parseCSV, toCSV, parseNum, partyKey, quantile, median, mean, sd, summary, pearson, niceTicks, tickDecimals,
   linearScale, histogram, congressTicks, layoutLabels, parseHash, buildHash, congressStartYear, padDomain, robustRange, snapCongress, splitParas,
-  isolatedIdx,
+  isolatedIdx, histAxis, scatterAxis, maxBinCount,
 } from '../docs/assets/util.js';
 import { bandPath } from '../docs/assets/dom.js';
 
@@ -197,4 +197,24 @@ test('splitParas: blank lines separate paragraphs; single newlines and empty inp
   assert.deepEqual(splitParas(''), []);
   assert.deepEqual(splitParas(undefined), []);
   assert.deepEqual(splitParas('\n\n\n'), []);
+});
+
+test('histAxis / scatterAxis: percent measures use the whole [0, 100]; no values gives a default', () => {
+  const v = [0, 2, 50, 98, 100];
+  assert.deepEqual(histAxis(v, true), [0, 100]);
+  assert.deepEqual(scatterAxis(v, true), [0, 100]);
+  // a tail far below the bulk (outside the outer fences) stays inside the percent axis
+  const tail = [...Array(40).fill(0).map((_, i) => 85 + (i % 15)), 8, 12, 20];
+  assert.deepEqual(histAxis(tail, true), [0, 100]);
+  assert.deepEqual(scatterAxis(tail, true), [0, 100]);
+  assert.ok(histAxis(tail, false)[0] > 20); // a position-type axis still ignores such outliers
+  assert.deepEqual(histAxis([], true), [0, 100]);
+  const [a, b] = histAxis(v, false);
+  assert.ok(a < 0 && b > 100);
+  assert.deepEqual(histAxis([], false), [-1, 1]);
+  assert.deepEqual(scatterAxis([], false), [0, 1]);
+});
+test('maxBinCount: the largest bin count over groups', () => {
+  assert.equal(maxBinCount([[0.1, 0.2, 0.3, 0.9], [0.5, 0.6]], 0, 1, 2), 3);
+  assert.equal(maxBinCount([], 0, 1, 2), 0);
 });

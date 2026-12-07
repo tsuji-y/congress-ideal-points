@@ -1,19 +1,21 @@
 // Tab 2: distribution within a Congress (House and Senate side by side).
 import { h, s, makePlot, drawAxes, markerPath, attachPicker, PARTY, PARTY_TEXT, legend } from './dom.js';
 import { t } from './i18n.js';
-import { L, rowsAt, memberName, placeLabel, PARTIES, CHAMBERS } from './data.js';
-import { histogram, median, niceTicks, fmtNum, robustRange, snapCongress } from './util.js';
-import { field, measureSelect, radioGroup, congressControl, notesBox, measureLabel, chamberName, partyLabel, congLabel } from './ui.js';
+import { L, rowsAt, fixedHistAxis, fixedHistMax, fixedScatterAxis, memberName, placeLabel, vcol, measureCoverage, hasCell, variantHasCongress, variantInfo, PARTIES, CHAMBERS } from './data.js';
+import { histogram, median, niceTicks, fmtNum, snapCongress } from './util.js';
+import { field, measureSelect, radioGroup, congressControl, notesBox, measureLabel, chamberName, partyLabel, congLabel, procNote } from './ui.js';
 import { scatterPanel } from './scatter.js';
 
 export function renderDistribution(root, ctx) {
   const { data, S, lang, set, openMember } = ctx;
   const m = data.measureById.get(S.dm);
   const c = S.dc;
-  const inRange = c >= m.coverage[0] && c <= m.coverage[1];
+  const v = S.proc; // 'in': all roll calls, 'ex': procedural votes excluded (columns carry the @noproc suffix)
+  const cov = measureCoverage(data, m, v); // the version's range (both chambers); null when it has no value at all
+  const inRange = !!cov && c >= cov[0] && c <= cov[1];
 
   const ctl = h('div', { class: 'controls' });
-  ctl.appendChild(field(t('measure', lang), measureSelect({ id: 'ds-m', data, lang, value: S.dm, onChange: (v) => set({ dm: v, dc: snapToCoverage(data, v, c) }) }), 'ds-m'));
+  ctl.appendChild(field(t('measure', lang), measureSelect({ id: 'ds-m', data, lang, value: S.dm, onChange: (id) => set({ dm: id, dc: snapToCoverage(data, id, c, v) }) }), 'ds-m'));
   ctl.appendChild(h('div', { class: 'field grow' }, h('label', { for: 'ds-c-r' }, t('congress', lang)), congressControl({ id: 'ds-c', data, lang, value: c, onChange: (v) => set({ dc: v }) })));
   if (m.columns.length > 1) {
     ctl.appendChild(h('div', { class: 'field' }, h('span', { class: 'lab' }, t('dist.view', lang)),
@@ -24,32 +26,32 @@ export function renderDistribution(root, ctx) {
   const layout = h('div', { class: 'layout' });
   const main = h('div', { class: 'main' });
   layout.appendChild(main);
-  layout.appendChild(notesBox({ data, lang, measures: [m] }));
+  layout.appendChild(notesBox({ data, lang, measures: [m], v }));
   root.appendChild(layout);
 
   main.appendChild(h('div', { class: 'legend-row' },
     legend(PARTIES.map((p) => ({ label: partyLabel(data, p, lang), party: p }))),
     h('span', { class: 'hint' }, t('dist.hint', lang))));
-  if (!inRange) main.appendChild(h('p', { class: 'warn' }, t('out.of.coverage', lang, { a: m.coverage[0], b: m.coverage[1] })));
+  main.appendChild(h('p', { class: 'hint' }, t(m.columns.length === 2 && S.dv === 'sc' ? 'axis.fixed' : 'axis.fixed.hist', lang) + (variantInfo(data.meta) ? ' ' + t('axis.fixed.variant', lang) : '')));
+  if (!inRange && cov) main.appendChild(h('p', { class: 'warn' }, t('out.of.coverage', lang, { a: cov[0], b: cov[1] })));
 
-  const cols = m.columns;
+  const cols = m.columns.map((col) => vcol(col, v));
   const rowsBy = {};
   for (const ch of CHAMBERS) rowsBy[ch] = rowsAt(data, ch, c, cols);
   const grid = h('div', { class: 'panels cols-2' });
   main.appendChild(grid);
+  // in the version without procedural votes a chamber may have no classification, or no value for this measure
+  const missing = (ch) => (v !== 'ex' ? null : !variantHasCongress(data, ch, c) ? 'proc.nocell' : !hasCell(data, m, v, ch, c) ? 'proc.nomeasure' : null);
+  const emptyCell = (cell, ch, key) => cell.appendChild(h('figure', { class: 'panel' },
+    h('figcaption', null, h('strong', null, `${chamberName(ch, lang)} · ${congLabel(data, c, lang)}`)), h('p', { class: 'warn' }, t(key, lang))));
+  if (v === 'ex') main.appendChild(procNote(data, lang));
 
   if (cols.length === 2 && S.dv === 'sc') {
-    const all = CHAMBERS.flatMap((ch) => rowsBy[ch]);
-    const dom = (k) => {
-      const rr = robustRange(all.map((r) => r[cols[k]]));
-      if (!Number.isFinite(rr.lo)) return undefined;
-      const p = (rr.hi - rr.lo || 1) * 0.06;
-      return [rr.lo - p, rr.hi + p];
-    };
-    const xd = dom(0), yd = dom(1);
+    const xd = fixedScatterAxis(data, m, cols[0]), yd = fixedScatterAxis(data, m, cols[1]); // same for every Congress
     for (const ch of CHAMBERS) {
       const cell = h('div', { class: 'cell' });
       grid.appendChild(cell);
+      if (missing(ch)) { emptyCell(cell, ch, missing(ch)); continue; }
       const n = rowsBy[ch].filter((r) => Number.isFinite(r[cols[0]]) && Number.isFinite(r[cols[1]])).length;
       scatterPanel({
         container: cell, data, lang, rows: rowsBy[ch], xOf: (r) => r[cols[0]], yOf: (r) => r[cols[1]],
@@ -63,26 +65,21 @@ export function renderDistribution(root, ctx) {
   // 1-D: shared x-domain over both chambers; counts per chamber
   const dim = cols.length === 2 && S.dv === 'h2' ? 1 : 0;
   const col = cols[dim];
-  const all = CHAMBERS.flatMap((ch) => rowsBy[ch]).map((r) => r[col]).filter(Number.isFinite);
-  let x0, x1;
-  if (all.length) {
-    const rr = robustRange(all); // extreme outliers do not stretch the axis
-    const p = (rr.hi - rr.lo || 1) * 0.04;
-    x0 = rr.lo - p; x1 = rr.hi + p;
-    if (m.kind === 'percent') { x0 = Math.max(0, x0); x1 = Math.min(100, x1); }
-  } else { x0 = -1; x1 = 1; }
-  const nb = m.kind === 'percent' ? 20 : 32;
+  const [x0, x1] = fixedHistAxis(data, m, col); // same for every Congress; extreme outliers do not stretch the axis
+  const nb = m.kind === 'percent' ? 25 : 32; // percent: bins 4 points wide over [0, 100]
   for (const ch of CHAMBERS) {
     const cell = h('div', { class: 'cell' });
     grid.appendChild(cell);
-    histPanel(cell, { data, lang, ch, rows: rowsBy[ch], col, dim, m, x0, x1, nb, c, openMember });
+    if (missing(ch)) { emptyCell(cell, ch, missing(ch)); continue; }
+    histPanel(cell, { data, lang, ch, rows: rowsBy[ch], col, dim, m, x0, x1, nb, c, openMember, ymax: Math.max(1, fixedHistMax(data, m, ch, col, x0, x1, nb)) });
   }
 }
 
 /** Congress to show after the measure changes: snapped into the new measure's coverage (nearest Congress). */
-function snapToCoverage(data, measureId, c) {
+function snapToCoverage(data, measureId, c, v) {
   const m = data.measureById.get(measureId);
-  return m ? snapCongress(c, m.coverage[0], m.coverage[1]) : c;
+  const cov = m && measureCoverage(data, m, v);
+  return cov ? snapCongress(c, cov[0], cov[1]) : c;
 }
 
 function histPanel(container, o) {
@@ -105,7 +102,7 @@ function histPanel(container, o) {
 
   const counts = {};
   for (const p of PARTIES) counts[p] = histogram(byP[p].map((r) => r[col]), x0, x1, nb);
-  const ymax = Math.max(1, ...PARTIES.flatMap((p) => counts[p]));
+  const ymax = o.ymax; // fixed over all Congresses, per chamber
   const height = 330, rugH = 42, mt = 10, mb = 46;
   const histH = height - mt - mb - rugH;
   // y domain such that 0 maps to the top of the rug band

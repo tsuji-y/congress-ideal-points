@@ -1,16 +1,17 @@
 // Tab 4: member search and profile.
 import { h, legend, PARTY, PARTY_TEXT } from './dom.js';
 import { t } from './i18n.js';
-import { L, searchMembers, memberSummary, statsFor, memberName, placeLabel } from './data.js';
+import { L, searchMembers, memberSummary, statsFor, memberName, placeLabel, vcol } from './data.js';
 import { toCSV, fmtNum } from './util.js';
-import { measureLabel, chamberName, partyLabel } from './ui.js';
+import { measureLabel, chamberName, partyLabel, procNote } from './ui.js';
 import { linePanel } from './lineplot.js';
 
 const INK = '#1d2433';
 
-export function memberCSV(data, icpsr) {
+/** CSV of one member's rows; v = 'ex' writes the values without procedural votes, under the column names with the @noproc suffix. */
+export function memberCSV(data, icpsr, v = 'in') {
   const cols = [];
-  for (const m of data.meta.measures) for (const c of m.columns) cols.push(c);
+  for (const m of data.meta.measures) for (const c of m.columns) cols.push(vcol(c, v));
   const rows = [['congress', 'chamber', 'icpsr', 'name', 'party_code', 'state', 'district', ...cols]];
   const name = memberName(data, icpsr);
   for (const r of data.memberRows.get(icpsr) || []) {
@@ -32,6 +33,7 @@ function download(filename, text) {
 
 export function renderMember(root, ctx) {
   const { data, S, lang, set } = ctx;
+  const v = S.proc; // 'in': all roll calls, 'ex': procedural votes excluded (columns carry the @noproc suffix)
   // search area
   const q = ctx.session.memq || '';
   const input = h('input', { type: 'search', id: 'mem-q', class: 'search wide', value: q, autocomplete: 'off', placeholder: t('search.placeholder', lang) });
@@ -76,7 +78,7 @@ export function renderMember(root, ctx) {
   const life = [mem.born ? `${mem.born}–${mem.died || ''}` : '', `${sum.state}`, partyLabel(data, sum.party, lang), `${t('congress', lang)} ${sum.first}–${sum.last}`, sum.chambers.map((c) => chamberName(c, lang)).join(' / '), `icpsr ${id}`]
     .filter(Boolean);
   sec.appendChild(h('p', { class: 'life' }, life.join(' · ')));
-  sec.appendChild(h('button', { type: 'button', class: 'btn big', id: 'mem-dl', onclick: () => download(`member_${id}.csv`, memberCSV(data, id)) }, t('member.download', lang)));
+  sec.appendChild(h('button', { type: 'button', class: 'btn big', id: 'mem-dl', onclick: () => download(v === 'ex' ? `member_${id}_noproc.csv` : `member_${id}.csv`, memberCSV(data, id, v)) }, t('member.download', lang)));
 
   // small multiples
   const cmin = Math.max(data.meta.congress_min, sum.first - 1);
@@ -94,7 +96,8 @@ export function renderMember(root, ctx) {
   const grid = h('div', { class: 'panels small' });
   sec.appendChild(grid);
   for (const m of data.meta.measures) {
-    m.columns.forEach((col, di) => {
+    m.columns.forEach((col0, di) => {
+      const col = vcol(col0, v);
       const cell = h('div', { class: 'cell' });
       grid.appendChild(cell);
       const series = [];
@@ -126,6 +129,8 @@ export function renderMember(root, ctx) {
     });
   }
 
+  if (v === 'ex') sec.appendChild(procNote(data, lang));
+
   // table
   sec.appendChild(h('h3', { class: 'subhead' }, t('member.table', lang)));
   const cols = [];
@@ -137,7 +142,7 @@ export function renderMember(root, ctx) {
     const s = data.scores[r.ch];
     tb.appendChild(h('tr', null, h('th', { scope: 'row' }, String(r.congress)), h('td', null, chamberName(r.ch, lang)),
       h('td', null, partyLabel(data, s.party[r.i], lang)), h('td', null, placeLabel(s.state[r.i], s.district[r.i], r.ch)),
-      cols.map((o) => { const v = s.cols[o.c][r.i]; return h('td', { class: 'num' }, Number.isFinite(v) ? fmtNum(v, o.m.kind === 'percent' ? 1 : 3) : ''); })));
+      cols.map((o) => { const x = s.cols[vcol(o.c, v)][r.i]; return h('td', { class: 'num' }, Number.isFinite(x) ? fmtNum(x, o.m.kind === 'percent' ? 1 : 3) : ''); })));
   }
   sec.appendChild(h('div', { class: 'table-scroll' }, h('table', { class: 'data wide-table' }, h('thead', null, head), tb)));
 }

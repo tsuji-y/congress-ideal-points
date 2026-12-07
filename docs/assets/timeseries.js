@@ -2,12 +2,12 @@
 import { h } from './dom.js';
 import { PARTY, PARTY_TEXT } from './dom.js';
 import { t } from './i18n.js';
-import { L, colOf, statsFor, memberName, CHAMBERS } from './data.js';
+import { L, colOf, vcol, measureCoverage, statsFor, memberName, CHAMBERS } from './data.js';
 import { MAX_OVERLAY, effectivePeriod } from './state.js';
 import { fmtNum } from './util.js';
 import {
   field, selectEl, measureSelect, dimSelect, radioGroup, checkbox, memberSearch, memberChips, notesBox,
-  measureLabel, chamberName, partyLabel,
+  measureLabel, chamberName, partyLabel, procNote,
 } from './ui.js';
 import { linePanel } from './lineplot.js';
 
@@ -87,6 +87,7 @@ export function memberPoints(data, ch, col, icpsr, from = -Infinity, to = Infini
 export function renderTimeseries(root, ctx) {
   const { data, S, lang, set } = ctx;
   const meta = data.meta;
+  const v = S.proc; // 'in': all roll calls, 'ex': procedural votes excluded (columns carry the @noproc suffix)
   const m = data.measureById.get(S.tm);
   const gapOk = m.between_party;
   const stat = S.tstat === 'gap' && !gapOk ? 'band' : S.tstat;
@@ -95,8 +96,9 @@ export function renderTimeseries(root, ctx) {
 
   const measuresShown = [m];
   if (stat === 'gap') for (const id of S.tms) { const mm = data.measureById.get(id); if (mm && mm.between_party && mm.id !== m.id && measuresShown.length < MAX_OVERLAY) measuresShown.push(mm); }
-  const [from, to] = effectivePeriod(S, meta, measureRange(data, m)); // main measure's coverage unless tfrom/tto are in the URL
-  const cov = [Math.min(...measuresShown.map((x) => x.coverage[0])), Math.max(...measuresShown.map((x) => x.coverage[1]))];
+  const covOf = (mm) => measureCoverage(data, mm, v) || [meta.congress_min, meta.congress_max]; // the version's range (both chambers)
+  const [from, to] = effectivePeriod(S, meta, v === 'ex' ? covOf(m) : measureRange(data, m)); // main measure's coverage unless tfrom/tto are in the URL
+  const cov = [Math.min(...measuresShown.map((x) => covOf(x)[0])), Math.max(...measuresShown.map((x) => covOf(x)[1]))];
 
   /* ---- controls ---- */
   const ctl = h('div', { class: 'controls' });
@@ -168,7 +170,7 @@ export function renderTimeseries(root, ctx) {
   layout.appendChild(main);
   root.appendChild(layout);
 
-  layout.appendChild(notesBox({ data, lang, measures: measuresShown }));
+  layout.appendChild(notesBox({ data, lang, measures: measuresShown, v }));
 
   const grid = h('div', { class: 'panels cols-' + chambers.length });
   main.appendChild(grid);
@@ -179,7 +181,7 @@ export function renderTimeseries(root, ctx) {
   const specs = [];
   if (stat === 'gap') {
     const idx = S.tidx;
-    const each = measuresShown.map((mm, k) => ({ mm, k, col: colOf(mm, S.td) }));
+    const each = measuresShown.map((mm, k) => ({ mm, k, col: colOf(mm, S.td, v) }));
     const groups = idx ? [each] : each.map((e) => [e]);
     for (const grp of groups) {
       for (const ch of chambers) {
@@ -200,7 +202,7 @@ export function renderTimeseries(root, ctx) {
       }
     }
   } else {
-    const col = colOf(m, S.td);
+    const col = colOf(m, S.td, v);
     for (const ch of chambers) {
       const series = [];
       const band = stat === 'band';
@@ -271,7 +273,7 @@ export function renderTimeseries(root, ctx) {
         const map = data.chamberCongress[ch];
         return {
           id: ch, label: chamberName(ch, lang), endLabel: chamberName(ch, lang), textColor: stl.color, color: stl.color, dash: stl.dash, shape: stl.shape, markEvery: 8, width: 2.2, fmt: f,
-          pts: data.congresses.filter((c) => c >= from && c <= to).map((c) => { const e = map.get(c); const v = e ? e[sr.id] : NaN; return { x: c, y: Number.isFinite(v) ? v : NaN, n: e ? e.n_members : NaN }; }),
+          pts: data.congresses.filter((c) => c >= from && c <= to).map((c) => { const e = map.get(c); const val = e ? e[vcol(sr.id, v)] : NaN; return { x: c, y: Number.isFinite(val) ? val : NaN, n: e ? e[vcol('n_members', v)] : NaN }; }),
         };
       });
       const cell = h('div', { class: 'cell' });
@@ -283,4 +285,5 @@ export function renderTimeseries(root, ctx) {
       });
     }
   }
+  if (v === 'ex') main.appendChild(procNote(data, lang));
 }

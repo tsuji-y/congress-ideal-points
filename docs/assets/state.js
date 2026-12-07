@@ -1,15 +1,17 @@
 // UI state <-> URL hash. Pure functions (tested in site/tests/state.test.mjs).
 import { parseHash, buildHash, splitList } from './util.js';
+import { variantInfo } from './data.js';
 
 export const TABS = ['ts', 'dist', 'cmp', 'mem', 'about'];
 export const STATS = ['band', 'mean', 'gap', 'sd'];
+export const PROCS = ['in', 'ex']; // procedural votes: included (all roll calls) / excluded (variant noproc)
 export const MAX_OVERLAY = 3; // measures overlaid in the "gap" statistic (including the primary one)
 
 // keys that belong to each tab (only these are written to / read from the hash for that tab)
 export const TAB_KEYS = {
   ts: ['tm', 'td', 'tch', 'tstat', 'tidx', 'tms', 'tcs', 'thl', 'tfrom', 'tto'],
   dist: ['dm', 'dc', 'dv'],
-  cmp: ['xm', 'xd', 'ym', 'yd', 'cc', 'cch', 'chl'],
+  cmp: ['xm', 'xd', 'xp', 'ym', 'yd', 'yp', 'cc', 'cch', 'chl'],
   mem: ['mem'],
   about: [],
 };
@@ -23,11 +25,11 @@ export function defaultState(meta, navLang) {
   const first = ids.includes('pu') ? 'pu' : ids[0];
   const second = ids.includes('irt1') ? 'irt1' : (ids[1] || ids[0]);
   return {
-    tab: 'ts', lang: browserLang(navLang),
+    tab: 'ts', lang: browserLang(navLang), proc: 'in',
     tm: first, td: 0, tch: 'B', tstat: 'band', tidx: false, tms: [], tcs: [], thl: [],
     tfrom: null, tto: null, // null = follow the main measure's coverage
     dm: second, dc: meta.congress_max, dv: 'sc',
-    xm: first, xd: 0, ym: second, yd: 0, cc: meta.congress_max, cch: 'H', chl: [],
+    xm: first, xd: 0, xp: 'in', ym: second, yd: 0, yp: 'in', cc: meta.congress_max, cch: 'H', chl: [],
     mem: 0,
   };
 }
@@ -71,8 +73,13 @@ export function applyHash(prev, hash, meta, navLang) {
   const st = { ...prev };
   st.tab = TABS.includes(tab) ? tab : 'ts';
   if (params.lang === 'ja' || params.lang === 'en') st.lang = params.lang;
+  // unlike lang, proc does not carry over: the same URL is always the same page
+  st.proc = params.proc === 'ex' ? 'ex' : 'in';
+  // the per-axis versions of the compare tab are shown only there; elsewhere they follow proc
+  if (st.tab !== 'cmp' && st.proc !== prev.proc) { st.xp = st.proc; st.yp = st.proc; }
   for (const k of TAB_KEYS[st.tab]) {
-    st[k] = k in params ? coerce(k, params[k], meta, def) : def[k];
+    if (k === 'xp' || k === 'yp') st[k] = PROCS.includes(params[k]) ? params[k] : st.proc;
+    else st[k] = k in params ? coerce(k, params[k], meta, def) : def[k];
   }
   if (st.tfrom !== null && st.tto !== null && st.tfrom > st.tto) [st.tfrom, st.tto] = [st.tto, st.tfrom];
   return normalizeState(st, meta);
@@ -82,18 +89,31 @@ export function toHash(st, meta, navLang) {
   const def = defaultState(meta, navLang);
   const params = {};
   if (st.lang !== def.lang) params.lang = st.lang;
+  if (st.proc === 'ex') params.proc = 'ex';
   for (const k of TAB_KEYS[st.tab]) {
     const a = serialize(k, st[k]);
-    if (a !== serialize(k, def[k])) params[k] = a;
+    const dflt = k === 'xp' || k === 'yp' ? st.proc : serialize(k, def[k]); // an axis version is written only when it differs from proc
+    if (a !== dflt) params[k] = a;
   }
   return buildHash(st.tab, params);
 }
 
 /** Make the state consistent with the data definitions (e.g. a statistic that the measure cannot have). */
 export function normalizeState(st, meta) {
+  if (!variantInfo(meta) && (st.proc !== 'in' || st.xp !== 'in' || st.yp !== 'in')) st = { ...st, proc: 'in', xp: 'in', yp: 'in' };
   const m = meta.measures.find((x) => x.id === st.tm);
   if (st.tstat === 'gap' && (!m || !m.between_party)) return { ...st, tstat: 'band' };
   return st;
+}
+
+/** New state after a change: {...st, ...patch}; changing proc moves xp and yp with it unless the patch sets them. */
+export function patchState(st, patch, meta) {
+  const next = { ...st, ...patch };
+  if ('proc' in patch) {
+    if (!('xp' in patch)) next.xp = next.proc;
+    if (!('yp' in patch)) next.yp = next.proc;
+  }
+  return normalizeState(next, meta);
 }
 
 /** Period shown on the time-series x axis: explicit tfrom/tto, else the measure's coverage, else all Congresses. */

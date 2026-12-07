@@ -242,6 +242,37 @@ export function histogram(values, x0, x1, nbins) {
   return counts;
 }
 
+/**
+ * Fixed axis for a histogram, the same for every Congress. Percent measures: the whole [0, 100] (a range fitted to the
+ * pooled values cut off up to a tenth of a chamber in the Congresses where many members sit far below the rest).
+ * Other measures: robustRange of the values, padded by 4% of the width; no finite values -> [-1, 1].
+ */
+export function histAxis(values, percent = false) {
+  if (percent) return [0, 100];
+  const rr = robustRange(values);
+  if (!Number.isFinite(rr.lo)) return [-1, 1];
+  const p = (rr.hi - rr.lo || 1) * 0.04;
+  return [rr.lo - p, rr.hi + p];
+}
+
+/**
+ * Fixed axis for a scatter, the same for every Congress. Percent measures: the whole [0, 100] (as histAxis).
+ * Other measures: robustRange of the values, padDomain(lo, hi, 0.06); no finite values -> [0, 1].
+ */
+export function scatterAxis(values, percent = false) {
+  if (percent) return [0, 100];
+  const rr = robustRange(values);
+  if (!Number.isFinite(rr.lo)) return [0, 1];
+  return padDomain(rr.lo, rr.hi, 0.06);
+}
+
+/** Largest bin count over several groups of values (each group is histogrammed over [x0, x1] with nbins bins). 0 when empty. */
+export function maxBinCount(groups, x0, x1, nbins) {
+  let mx = 0;
+  for (const g of groups) for (const n of histogram(g, x0, x1, nbins)) if (n > mx) mx = n;
+  return mx;
+}
+
 /** Indexes of the points with a finite value whose neighbours in the array (where they exist) have none.
  *  A line through such a point draws nothing (see linePath), so the chart marks it instead. */
 export function isolatedIdx(pts, key = 'y') {

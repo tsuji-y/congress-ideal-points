@@ -1,7 +1,7 @@
 // Tab 5: methods and data.
 import { h } from './dom.js';
 import { t } from './i18n.js';
-import { L, DATA_FILES } from './data.js';
+import { L, DATA_FILES, variantOverlap, variantDownloads } from './data.js';
 import { noteLines, noteParas } from './ui.js';
 
 export function renderAbout(root, ctx) {
@@ -56,7 +56,7 @@ export function renderAbout(root, ctx) {
       card.appendChild(h('h4', null, L(m.label, lang)));
       card.appendChild(h('p', null, L(m.desc, lang)));
       const dl = h('dl', null,
-        h('dt', null, t('coverage', lang)), h('dd', null, `${m.coverage[0]}–${m.coverage[1]}`),
+        h('dt', null, t('coverage', lang)), h('dd', null, `${m.coverage[0]}–${m.coverage[1]}`, variantCovLine(meta, m, lang)),
         h('dt', null, t('columns', lang)), h('dd', null, m.columns.join(', ')),
         h('dt', null, t('comparable', lang)), h('dd', null, noteLines(m, lang).join(' ')));
       card.appendChild(dl);
@@ -84,4 +84,18 @@ export function renderAbout(root, ctx) {
   wrap.appendChild(h('h2', { id: 'm-files' }, t('about.files', lang)));
   wrap.appendChild(h('p', { class: 'hint' }, t('about.generated', lang, { d: meta.generated_at }) + (meta.mock ? ' ' + t('banner.short', lang) : '')));
   wrap.appendChild(h('ul', { class: 'files' }, DATA_FILES.map((f) => h('li', null, h('a', { href: 'data/' + f, download: f }, f)))));
+  const vd = variantDownloads(meta);
+  if (vd.length) {
+    wrap.appendChild(h('p', { class: 'hint' }, t('about.files.variant', lang)));
+    wrap.appendChild(h('ul', { class: 'files' }, vd.map((f) => h('li', null, h('a', { href: f.href, download: f.name }, f.name)))));
+  }
+}
+
+/** Coverage in the version without procedural votes (from the default meta.json only); null without variant or overlap. */
+function variantCovLine(meta, m, lang) {
+  const o = variantOverlap(meta, m);
+  if (!o.H && !o.S) return null;
+  const p = { h1: o.H && o.H[0], h2: o.H && o.H[1], s1: o.S && o.S[0], s2: o.S && o.S[1] };
+  const key = o.H && o.S ? 'about.variant.cov' : o.H ? 'about.variant.cov.H' : 'about.variant.cov.S';
+  return h('div', { class: 'hint variant-cov' }, t(key, lang, p));
 }
